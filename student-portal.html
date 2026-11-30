@@ -116,32 +116,41 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
 @media(max-width:520px){.library-grid{gap:11px}.library-cover,.library-cover-fallback{min-height:155px}.library-card-body{padding:12px}.library-card-body h3{font-size:13px}.reader-frame{height:70vh;min-height:420px}}
 
 
-/* ===== Lecture Zone: compact share-friendly class link layout ===== */
-#view-chat{background:#070A19;border-radius:22px;padding:22px;color:#F5F6FF;min-height:70vh}
-#view-chat .page-heading{margin:0 0 26px}
-#view-chat .page-heading h2{color:#F7F7FF;font-size:29px;letter-spacing:-.6px}
-#view-chat .page-heading p{color:#AAB0CA;font-size:14px}
-#view-chat .page-heading .eyebrow{color:#A9AFFF}
-.lecture-section-label{margin:22px 0 12px;color:#AAB0CA;font-size:12px;font-weight:850;letter-spacing:2px}
-.lecture-status{color:#AAB0CA!important;margin:8px 0 12px}
-.lecture-list{display:grid;grid-template-columns:1fr;gap:5px}
-.lecture-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;min-width:0;padding:18px 16px;background:#111632;border:1px solid #252D56;border-radius:22px;box-shadow:0 5px 16px rgba(0,0,0,.16)}
-.lecture-icon{width:68px;height:68px;border-radius:19px;display:grid;place-items:center;font-size:30px;font-weight:800}
-.telegram-icon{background:#092B4A;color:#31B5E9}
-.whatsapp-icon{background:#103B32;color:#32D889}
+/* ===== JTA Classrooms: original midnight-indigo interface ===== */
+#view-chat{position:relative;isolation:isolate;overflow:hidden;min-height:72vh;padding:clamp(16px,3vw,30px);border-radius:26px;background:radial-gradient(ellipse at 90% 0%,#39318a 0%,transparent 35%),linear-gradient(155deg,#10152f 0%,#171d42 58%,#10172e 100%);color:#f8f9ff;box-shadow:0 18px 45px rgba(22,28,75,.16)}
+#view-chat:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-100px;top:160px;border:1px solid rgba(173,164,255,.12);border-radius:50%;box-shadow:0 0 0 25px rgba(173,164,255,.025),0 0 0 55px rgba(173,164,255,.02)}
+#view-chat .page-heading{position:relative;margin:0 0 24px;padding:23px 22px 21px;border:1px solid rgba(177,181,255,.18);border-radius:22px;background:linear-gradient(110deg,rgba(47,69,151,.72),rgba(77,57,153,.45));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+#view-chat .page-heading:after{content:"JTA";position:absolute;right:19px;top:16px;color:rgba(255,255,255,.07);font-size:66px;font-weight:950;letter-spacing:-5px;pointer-events:none}
+#view-chat .page-heading .eyebrow{display:inline-flex;align-items:center;gap:7px;color:#c4c5ff;font-size:10px;font-weight:900;letter-spacing:1.8px}
+#view-chat .page-heading .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#8ce5d3;box-shadow:0 0 0 4px rgba(140,229,211,.12)}
+#view-chat .page-heading h2{position:relative;margin:9px 0 6px;color:#fff;font-size:clamp(25px,4vw,34px);font-weight:900;letter-spacing:-1px}
+#view-chat .page-heading p{position:relative;max-width:390px;margin:0;color:#c2c9e7;font-size:13px;line-height:1.6}
+.lecture-section-label{display:flex;align-items:center;gap:10px;margin:25px 2px 13px;color:#c5c9e9;font-size:10px;font-weight:900;letter-spacing:1.7px;text-transform:uppercase}
+.lecture-section-label:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(171,174,239,.35),transparent)}
+.lecture-status{margin:8px 2px 13px;color:#bbc3e3!important;font-size:12px!important}
+.lecture-list{display:grid;grid-template-columns:1fr;gap:9px}
+.lecture-row{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) 42px;align-items:center;gap:14px;min-width:0;padding:13px 15px;border:1px solid rgba(164,174,240,.16);border-radius:17px;background:linear-gradient(105deg,rgba(35,45,91,.94),rgba(27,34,72,.96));box-shadow:0 7px 18px rgba(4,8,27,.16);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.lecture-row:before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 5px 5px 0;background:linear-gradient(#9b9cff,#65d9d0)}
+.lecture-row:hover{transform:translateY(-2px);border-color:rgba(172,177,255,.48);background:linear-gradient(105deg,#2b376d,#242d60)}
+.lecture-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.telegram-icon{background:linear-gradient(145deg,#164d7a,#15365f);color:#68d4ff}
+.whatsapp-icon{background:linear-gradient(145deg,#155b50,#123c3c);color:#6ce6b1}
 .lecture-info{min-width:0}
-.lecture-info h3{margin:0;color:#F6F7FF;font-size:clamp(14px,2.2vw,18px);font-weight:850;line-height:1.3;overflow-wrap:anywhere}
-.lecture-info p{margin:5px 0 0;color:#AAB0CA;font-size:11px;font-weight:750;letter-spacing:.4px}
-.lecture-join{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:126px;min-height:62px;padding:12px 17px;border-radius:18px;background:#9BAAFF;color:#101735;text-decoration:none;font-size:16px;font-weight:850;white-space:nowrap;box-shadow:none}
-.lecture-join:hover{background:#B5C0FF;color:#101735;transform:translateY(-1px)}
-.lecture-connect{margin-top:18px;background:#302511;border:1px solid #A88A4D;border-radius:22px;color:#FFF4D6;box-shadow:none}
-.lecture-connect .card-heading h3{color:#FFF4D6}
-.lecture-connect .card-heading p,.lecture-connect .empty{color:#D7C8A5}
-.lecture-connect .card-symbol{background:#4B3A1A;color:#F2D17C}
-#view-chat>.notice{background:#151B36;border:1px solid #29345F;color:#AEB8DF;border-radius:18px;padding:17px;margin-top:18px}
-#view-chat .lecture-connect .full-button{max-width:330px}
-@media(max-width:520px){#view-chat{padding:17px 12px;border-radius:16px;margin:0 -2px}#view-chat .page-heading h2{font-size:26px}.lecture-row{grid-template-columns:58px minmax(0,1fr) auto;gap:10px;padding:13px 11px;border-radius:18px}.lecture-icon{width:56px;height:56px;border-radius:16px;font-size:25px}.lecture-info h3{font-size:14px}.lecture-info p{font-size:9px}.lecture-join{min-width:88px;min-height:52px;padding:10px 11px;border-radius:15px;font-size:13px;gap:5px}}
-@media(max-width:370px){.lecture-row{grid-template-columns:48px minmax(0,1fr) auto;gap:8px;padding:11px 8px}.lecture-icon{width:47px;height:47px}.lecture-join{min-width:76px;min-height:46px;font-size:12px}}
+.lecture-info h3{margin:0;color:#fff;font-size:clamp(14px,2vw,17px);font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.lecture-info p{display:flex;align-items:center;gap:6px;margin:5px 0 0;color:#aeb9df;font-size:9px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+.lecture-join{display:grid;place-items:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border:1px solid rgba(201,204,255,.35);border-radius:13px;background:linear-gradient(145deg,#aaaaff,#817fe9);color:#171b43;text-decoration:none;font-size:20px;font-weight:900;box-shadow:0 5px 13px rgba(6,8,33,.2)}
+.lecture-join:hover{background:#d1d0ff;color:#171b43;transform:translateY(-1px)}
+.lecture-connect{margin-top:23px;padding:17px 18px;background:linear-gradient(120deg,#202b59,#28244f);border:1px solid rgba(169,174,245,.3);border-radius:19px;color:#fff;box-shadow:none}
+.lecture-connect .card-heading{align-items:center;margin-bottom:10px}
+.lecture-connect .card-heading h3{color:#fff;font-size:15px}
+.lecture-connect .card-heading p,.lecture-connect .empty{color:#c1c8e7;font-size:12px}
+.lecture-connect .card-symbol{width:42px;height:42px;background:#343e79;color:#a9b5ff;border-radius:14px}
+.lecture-connect .notice{background:rgba(9,15,43,.35);border:1px solid rgba(173,183,242,.16);color:#bfc8e8;border-radius:12px;font-size:11px}
+#view-chat>.notice{background:rgba(12,18,47,.6);border:1px solid rgba(164,174,240,.18);color:#b7c1e2;border-radius:15px;padding:14px 16px;margin-top:19px;font-size:11px}
+#view-chat .lecture-connect .full-button{max-width:340px;background:linear-gradient(100deg,#526be3,#7664dd);border-radius:12px}
+#view-chat .lecture-connect .button-link{background:linear-gradient(100deg,#526be3,#7664dd);border-radius:12px}
+@media(max-width:520px){#view-chat{padding:14px 11px;border-radius:20px;margin:0 -2px}#view-chat .page-heading{padding:20px 16px;border-radius:18px}#view-chat .page-heading h2{font-size:27px}#view-chat .page-heading:after{font-size:52px;right:12px;top:15px}.lecture-row{grid-template-columns:47px minmax(0,1fr) 38px;gap:10px;padding:12px 11px;border-radius:15px}.lecture-icon{width:45px;height:45px;border-radius:13px;font-size:20px}.lecture-info h3{font-size:13px}.lecture-info p{font-size:8px;letter-spacing:.8px}.lecture-join{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:11px;font-size:18px}.lecture-connect{padding:15px 13px}}
+@media(max-width:370px){.lecture-row{grid-template-columns:41px minmax(0,1fr) 34px;gap:8px;padding:11px 9px}.lecture-icon{width:40px;height:40px}.lecture-join{width:33px;height:33px;min-width:33px;min-height:33px}}
 
 </style>
 </head>
@@ -224,14 +233,14 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
       <div id="videosStatus" class="empty">Loading your video lessons...</div>
       <div id="videosGrid" class="library-grid"></div>
     </section>
-    <section id="view-chat" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">STUDENT COMMUNITY</span><h2>Lecture Zone</h2><p>All your class groups — join them here</p></div><section class="card lecture-connect" id="telegramConnectCard">
-  <div class="card-heading"><span class="card-symbol">➤</span><div><h3>Connect your Telegram account</h3><p>Link Telegram to your JTA registration code for managed class access</p></div></div>
+    <section id="view-chat" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA LEARNING NETWORK</span><h2>Your Classrooms</h2><p>Your official JTA learning spaces, gathered in one place. Choose a group to open its invitation.</p></div><section class="card lecture-connect" id="telegramConnectCard">
+  <div class="card-heading"><span class="card-symbol">➤</span><div><h3>Activate your Telegram access</h3><p>Connect your Telegram account once to receive your approved class invitations.</p></div></div>
   <div id="telegramStatus" class="empty">Checking Telegram connection...</div>
   <div id="telegramActions" class="actions"></div>
   <div id="telegramInvites" class="lecture-list"></div>
   <div class="notice">Your general information and special-seminar channel remains available after class subscription expiry. Department and subject groups require active access unless JTA grants individual access.</div>
 </section>
-<div class="lecture-section-label">YOUR GROUPS</div><div id="communityStatus" class="empty lecture-status">Loading your JTA community links...</div><div id="communityGroups" class="lecture-list"></div><div class="notice">Only use official JTA links shown here. Group membership is managed by the platform administrators. If a link has expired or you cannot join, contact JTA support.</div></section>
+<div class="lecture-section-label">YOUR JTA GROUPS</div><div id="communityStatus" class="empty lecture-status">Loading your JTA community links...</div><div id="communityGroups" class="lecture-list"></div><div class="notice">Only use official JTA links shown here. Group membership is managed by the platform administrators. If a link has expired or you cannot join, contact JTA support.</div></section>
     <section id="view-news" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">UPDATES & ANNOUNCEMENTS</span><h2>News</h2><p>Important announcements from Justified Tutor's Academy.</p></div><div class="coming-card"><div class="coming-icon">▥</div><h3>JTA News is coming soon</h3><p>Class announcements, examination updates and important notices will be published here.</p></div></section>
     <section id="view-connect" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">GET SUPPORT</span><h2>Connect</h2><p>Find ways to reach and get support from JTA.</p></div><div class="coming-card"><div class="coming-icon">⌘</div><h3>JTA Connect is coming soon</h3><p>Support contacts and student guidance links will be added here.</p></div></section>
     <section id="view-shop" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA STORE</span><h2>Shop</h2><p>Explore learning resources and JTA materials.</p></div><div class="coming-card"><div class="coming-icon">▱</div><h3>JTA Shop is coming soon</h3><p>Approved study materials and academy items will appear here.</p></div></section>
@@ -598,7 +607,7 @@ async function loadTelegramIntegration(){
       const h=document.createElement("h3");h.textContent=item.title;
       const p=document.createElement("p");p.textContent="JTA · TELEGRAM";
       info.append(h,p);
-      const a=document.createElement("a");a.className="lecture-join";a.href=item.inviteUrl;a.target="_blank";a.rel="noopener noreferrer";a.innerHTML='<span aria-hidden="true">↗</span> Join';
+      const a=document.createElement("a");a.className="lecture-join";a.href=item.inviteUrl;a.target="_blank";a.rel="noopener noreferrer";a.innerHTML='<span aria-hidden="true">↗</span>';a.setAttribute('aria-label','Join '+item.title);
       card.append(icon,info,a);invites.append(card);
      });
     }
@@ -621,7 +630,7 @@ async function loadCommunityGroups(){
   groups.forEach(group=>{const card=document.createElement("article");card.className="lecture-row";
    const icon=document.createElement("span");icon.className="lecture-icon whatsapp-icon";icon.textContent="◉";
    const info=document.createElement("div");info.className="lecture-info";const title=document.createElement("h3");title.textContent=group.title;const sub=document.createElement("p");sub.textContent="JTA · WHATSAPP";info.append(title,sub);
-   const link=document.createElement("a");link.className="lecture-join";link.href=group.inviteUrl;link.target="_blank";link.rel="noopener noreferrer";link.innerHTML='<span aria-hidden="true">↗</span> Join';card.append(icon,info,link);grid.append(card);
+   const link=document.createElement("a");link.className="lecture-join";link.href=group.inviteUrl;link.target="_blank";link.rel="noopener noreferrer";link.innerHTML='<span aria-hidden="true">↗</span>';link.setAttribute('aria-label','Join '+group.title);card.append(icon,info,link);grid.append(card);
   });
  }catch(error){status.textContent=error.message||"Unable to load community links."}
 }
