@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092B4C">
 <title>Student Portal | Justified Tutor's Academy</title>
+<meta name="jta-build" content="2026-11-30-TG-BULK-V2">
 <style>
 :root{--navy:#092B4C;--blue:#124A78;--teal:#087F8C;--gold:#E6B84A;--light:#DFF3FC;--text:#183247;--muted:#667B8C;--border:#D8E3EC}
 *{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--text);font-family:Arial,Helvetica,sans-serif}
@@ -561,8 +562,9 @@ async function loadTelegramIntegration(){
     }else{
      const result=await apiRequest("/api/student/telegram/invites");
      invites.replaceChildren();
-     if(!result.invites.length){status.textContent=result.subscriptionActive?"No Telegram groups are currently assigned to your department/plan.":"Your subscription is inactive. Only the general JTA channel is available when configured.";return;}
-     status.textContent="Your eligible Telegram invitations are ready. Each invitation is single-use and expires after one hour.";
+     if(!result.invites.length){status.textContent=result.subscriptionActive?"No Telegram class groups have been configured for your department yet. The JTA General channel may still be available.":"Your subscription is inactive. Only the general JTA channel is available when configured.";return;}
+     const hasClassGroups=result.invites.some(item=>item.scope!=="general");
+     status.textContent="Your eligible Telegram invitations are ready. Each invitation is single-use and expires after one hour."+(hasClassGroups?"":" Only the General channel is configured so far; JTA must register your department/subject groups under Admin > Telegram Bot Access.");
      result.invites.forEach(item=>{
       const card=document.createElement("section");card.className="card";
       const h=document.createElement("h3");h.textContent=item.title;
@@ -588,7 +590,7 @@ async function loadCommunityGroups(){
  try{
   const data=await apiRequest("/api/student/community-groups");
   const groups=(Array.isArray(data.groups)?data.groups:[]).filter(group=>group.platform!=="telegram");
-  if(!groups.length){status.textContent="No WhatsApp community links have been published for your department yet.";return}
+  if(!groups.length){status.textContent="No WhatsApp community links have been published for your department yet. Telegram class groups are managed separately above through JTA Bot Access.";return}
   status.textContent="Your department: "+safeText(data.department)+" · "+groups.length+" official WhatsApp group link(s).";
   groups.forEach(group=>{const card=document.createElement("section");card.className="card";
    const head=document.createElement("div");head.className="card-heading";const icon=document.createElement("span");icon.className="card-symbol";icon.textContent="◉";
