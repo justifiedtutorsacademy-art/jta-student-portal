@@ -158,6 +158,23 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
 @media(max-width:520px){#view-chat{padding:14px 11px;border-radius:20px;margin:0 -2px}#view-chat .page-heading{padding:20px 16px;border-radius:18px}#view-chat .page-heading h2{font-size:27px}#view-chat .page-heading:after{font-size:52px;right:12px;top:15px}.lecture-row{grid-template-columns:47px minmax(0,1fr) 38px;gap:10px;padding:12px 11px;border-radius:15px}.lecture-icon{width:45px;height:45px;border-radius:13px;font-size:20px}.lecture-info h3{font-size:13px}.lecture-info p{font-size:8px;letter-spacing:.8px}.lecture-join{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:11px;font-size:18px}.lecture-connect{padding:15px 13px}}
 @media(max-width:370px){.lecture-row{grid-template-columns:41px minmax(0,1fr) 34px;gap:8px;padding:11px 9px}.lecture-icon{width:40px;height:40px}.lecture-join{width:33px;height:33px;min-width:33px;min-height:33px}}
 
+
+.notification-nav-badge{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 6px;border-radius:99px;background:#e34b68;color:#fff;font-size:11px;font-weight:900;margin-left:auto}
+.notification-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:16px 18px;background:#fff;border:1px solid #e4e8f5;border-radius:16px;margin:16px 0}
+.notification-toolbar p{margin:3px 0 0;color:#77809a;font-size:12px}
+.notification-toolbar button{min-height:39px;padding:9px 13px;border-radius:10px;background:#eef1ff;color:#4f48bc;font-size:12px}
+.notification-status{padding:12px 14px;border-radius:12px;background:#eef2ff;color:#46518b;font-size:13px;margin:12px 0}
+.notification-list{display:grid;gap:12px}
+.notification-card{display:grid;grid-template-columns:46px minmax(0,1fr);gap:13px;padding:17px;background:#fff;border:1px solid #e4e8f5;border-radius:16px;box-shadow:0 6px 18px #26366b08}
+.notification-card.unread{border-left:4px solid #6654d9;background:linear-gradient(100deg,#fbfaff,#fff)}
+.notification-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#f0efff;font-size:21px}
+.notification-card h3{margin:0 0 5px;color:#20294a;font-size:16px}
+.notification-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#77809a;font-size:11px;margin-bottom:8px}
+.notification-category{padding:4px 8px;border-radius:99px;background:#f0efff;color:#5a4fc2;font-weight:800}
+.notification-body{color:#4e5875;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.notification-card button{margin-top:10px;background:#f1f3fa;color:#344078;font-size:12px;min-height:34px;padding:7px 11px}
+.notification-empty{padding:30px 18px;text-align:center;background:#fff;border:1px dashed #cbd2e6;border-radius:16px;color:#77809a}
+@media(max-width:520px){.notification-toolbar{align-items:stretch}.notification-toolbar button{flex:1}.notification-card{padding:14px;grid-template-columns:38px minmax(0,1fr)}.notification-symbol{width:37px;height:37px}}
 </style>
 </head>
 <body>
@@ -178,7 +195,7 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
       <button class="nav-item" data-view="videos"><span class="nav-icon">▶</span>Video Lessons</button>
       <button class="nav-item" data-view="test"><span class="nav-icon">▣</span>Test <span class="nav-arrow">⌄</span></button>
       <button class="nav-item" data-view="chat"><span class="nav-icon">▤</span>Community & Class Groups</button>
-      <button class="nav-item" data-view="news"><span class="nav-icon">▥</span>News</button>
+      <button class="nav-item" data-view="news"><span class="nav-icon">🔔</span> Notification Centre <span id="notificationNavBadge" class="notification-nav-badge hidden">0</span></button>
       <button class="nav-item" data-view="connect"><span class="nav-icon">⌘</span>Connect <span class="nav-arrow">⌄</span></button>
       <button class="nav-item" data-view="shop"><span class="nav-icon">▱</span>Shop <span class="nav-arrow">⌄</span></button>
       <button class="nav-item" data-view="dashboard"><span class="nav-icon">⋯</span>Dash</button>
@@ -247,7 +264,10 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
   <div class="notice">Your general information and special-seminar channel remains available after class subscription expiry. Department and subject groups require active access unless JTA grants individual access.</div>
 </section>
 <div class="lecture-section-label">YOUR JTA GROUPS</div><div id="communityStatus" class="empty lecture-status">Loading your JTA community links...</div><div id="communityGroups" class="lecture-list"></div><div class="notice">Only use official JTA links shown here. Group membership is managed by the platform administrators. If a link has expired or you cannot join, contact JTA support.</div></section>
-    <section id="view-news" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">UPDATES & ANNOUNCEMENTS</span><h2>News</h2><p>Important announcements from Justified Tutor's Academy.</p></div><div class="coming-card"><div class="coming-icon">▥</div><h3>JTA News is coming soon</h3><p>Class announcements, examination updates and important notices will be published here.</p></div></section>
+    <section id="view-news" class="portal-view hidden">
+<div class="page-heading"><span class="eyebrow">STAY INFORMED</span><h2>Notification Centre</h2><p>Class updates, study materials, examinations and important JTA announcements in one place.</p></div>
+<div class="notification-toolbar"><div><strong id="notificationUnreadSummary">Your latest updates</strong><p id="notificationLastUpdated">Notifications are loaded from JTA.</p></div><button id="notificationRefresh" type="button">↻ Refresh</button><button id="notificationMarkAll" type="button">Mark all as read</button></div>
+<div id="notificationStatus" class="notification-status" role="status" aria-live="polite">Loading your notifications...</div><div id="notificationList" class="notification-list"></div></section>
     <section id="view-connect" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">GET SUPPORT</span><h2>Connect</h2><p>Find ways to reach and get support from JTA.</p></div><div class="coming-card"><div class="coming-icon">⌘</div><h3>JTA Connect is coming soon</h3><p>Support contacts and student guidance links will be added here.</p></div></section>
     <section id="view-shop" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA STORE</span><h2>Shop</h2><p>Explore learning resources and JTA materials.</p></div><div class="coming-card"><div class="coming-icon">▱</div><h3>JTA Shop is coming soon</h3><p>Approved study materials and academy items will appear here.</p></div></section>
     <section id="view-download" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">LEARN ON THE GO</span><h2>Download JTA</h2><p>Quick access to JTA from your device.</p></div><div class="coming-card"><div class="coming-icon">⇩</div><h3>JTA app download is coming soon</h3><p>When an official app or installable portal is ready, its safe download instructions will be posted here.</p></div></section>
@@ -276,6 +296,29 @@ async function apiRequest(path,options={}){
   if(!response.ok)throw new Error(data.message||data.error||"The request could not be completed.");
   return data;
 }
+let jtaNotifications=[];
+function notificationIcon(category){const icons={class:"📅",material:"📚",exam:"📝",result:"🏆",subscription:"💳",announcement:"📢",general:"🔔"};return icons[String(category||"general").toLowerCase()]||"🔔";}
+function renderNotifications(){
+ const list=document.getElementById("notificationList"),badge=document.getElementById("notificationNavBadge");if(!list)return;
+ const unread=jtaNotifications.filter(n=>!n.read_at).length;
+ if(badge){badge.textContent=unread>99?"99+":String(unread);badge.classList.toggle("hidden",unread===0);}
+ document.getElementById("notificationUnreadSummary").textContent=unread?unread+" unread update"+(unread===1?"":"s"):"You're all caught up";
+ list.replaceChildren();
+ if(!jtaNotifications.length){const empty=document.createElement("div");empty.className="notification-empty";empty.textContent="You're all caught up. New JTA updates will appear here.";list.append(empty);return;}
+ jtaNotifications.forEach(n=>{const card=document.createElement("article");card.className="notification-card"+(n.read_at?"":" unread");
+ const symbol=document.createElement("div");symbol.className="notification-symbol";symbol.textContent=notificationIcon(n.category);
+ const content=document.createElement("div");const title=document.createElement("h3");title.textContent=n.title||"JTA Update";
+ const meta=document.createElement("div");meta.className="notification-meta";const cat=document.createElement("span");cat.className="notification-category";cat.textContent=(n.category||"announcement").replace(/\b\w/g,c=>c.toUpperCase());
+ const date=document.createElement("span");date.textContent=n.created_at?new Date(n.created_at.replace(" ","T")+"Z").toLocaleString():"Recently";meta.append(cat,date);
+ const body=document.createElement("div");body.className="notification-body";body.textContent=n.body||"";content.append(title,meta,body);
+ if(!n.read_at){const mark=document.createElement("button");mark.type="button";mark.textContent="Mark as read";mark.addEventListener("click",()=>markNotificationRead(n.id));content.append(mark);}
+ card.append(symbol,content);list.append(card);});
+}
+async function loadNotifications(){const status=document.getElementById("notificationStatus");if(!status)return;status.textContent="Loading your notifications...";
+ try{const data=await apiRequest("/api/student/notifications");jtaNotifications=Array.isArray(data.notifications)?data.notifications:[];renderNotifications();status.textContent=jtaNotifications.length?"Here are your latest JTA updates.":"No notifications yet.";document.getElementById("notificationLastUpdated").textContent="Last checked "+new Date().toLocaleTimeString();}
+ catch(error){status.textContent=error.message||"Unable to load notifications.";}}
+async function markNotificationRead(id){try{await apiRequest("/api/student/notifications/"+encodeURIComponent(id)+"/read",{method:"POST"});const n=jtaNotifications.find(x=>String(x.id)===String(id));if(n)n.read_at=new Date().toISOString();renderNotifications();}catch(error){document.getElementById("notificationStatus").textContent=error.message;}}
+async function markAllNotificationsRead(){try{await apiRequest("/api/student/notifications/read-all",{method:"POST"});jtaNotifications.forEach(n=>{if(!n.read_at)n.read_at=new Date().toISOString()});renderNotifications();}catch(error){document.getElementById("notificationStatus").textContent=error.message;}}
 function safeText(value){return value===null||value===undefined||value===""?"Not provided":String(value)}
 function formatAttendanceTime(value){
   if(!value)return "Time unavailable";
@@ -649,6 +692,7 @@ function showView(name,updateAddress=true){
   if(!JTA_PORTAL_VIEWS.includes(name))name="home";
   if(name==="study"||name==="videos")loadMaterials();
   if(name==="chat")loadCommunityGroups();
+  if(name==="news")loadNotifications();
   document.querySelectorAll(".portal-view").forEach(view=>view.classList.add("hidden"));
   const target=document.getElementById("view-"+name);
   if(target)target.classList.remove("hidden");
@@ -661,6 +705,8 @@ function showView(name,updateAddress=true){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
+document.getElementById("notificationRefresh").addEventListener("click",loadNotifications);
+document.getElementById("notificationMarkAll").addEventListener("click",markAllNotificationsRead);
 document.querySelectorAll("[data-open-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.openView)));
 window.addEventListener("hashchange",()=>showView(getSavedPortalView(),false));
 document.getElementById("menuToggle").addEventListener("click",openDrawer);document.getElementById("menuClose").addEventListener("click",closeDrawer);document.getElementById("drawerShade").addEventListener("click",closeDrawer);
@@ -674,6 +720,7 @@ if('serviceWorker' in navigator){
   window.addEventListener('load',()=>navigator.serviceWorker.register('./jta-study-sw.js').catch(()=>{}));
 }
 loadPortal();
+if(sessionStorage.getItem("jta_student_token"))loadNotifications();
 showView(getSavedPortalView(),false);
 </script>
 </body>
