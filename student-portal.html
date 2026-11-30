@@ -95,25 +95,28 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
 @media(max-width:500px){.subscription-grid{grid-template-columns:1fr}}
 
 
-/* JTA visual library cards and responsive document reader */
-.library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.library-card{overflow:hidden;padding:0!important}
-.library-cover{position:relative;display:flex;align-items:center;justify-content:center;min-height:205px;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#214fc3,#6654d9);color:#fff}
+/* JTA Digital Library — structured catalogue rows */
+.library-grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:stretch}
+.library-grid>h3{grid-column:1/-1;margin:20px 0 2px;padding:0 0 10px;border-bottom:1px solid #dfe4f4;color:#26366d;font-size:16px;font-weight:850;letter-spacing:-.2px}
+.library-card{display:grid;grid-template-columns:158px minmax(0,1fr);overflow:hidden;padding:0!important;min-height:160px;border:1px solid #e2e7f5;border-radius:17px;background:linear-gradient(115deg,#fff,#fbfbff);box-shadow:0 7px 20px rgba(33,48,110,.045)}
+.library-cover{position:relative;display:flex;align-items:center;justify-content:center;min-height:160px;height:100%;overflow:hidden;background:linear-gradient(135deg,#214fc3,#6654d9);color:#fff}
 .library-cover img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-.library-cover-fallback{position:relative;z-index:1;width:100%;height:100%;min-height:205px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#1748b5,#6754d9);color:#fff}
-.library-cover-fallback small{font-size:10px;font-weight:900;letter-spacing:1.5px;opacity:.9}
-.library-cover-fallback strong{font-size:clamp(17px,2vw,24px);line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere}
-.library-cover-fallback span{font-size:11px;font-weight:700;opacity:.9}
-.library-card-body{padding:15px 16px 17px}
-.library-card-body h3{margin:0 0 7px;font-size:15px;line-height:1.35;color:#202c5d}
-.library-meta{margin:0 0 8px;color:#818aa6;font-size:11px;line-height:1.5}
-.library-card .full-button{margin-top:8px}
-.library-type{display:inline-flex;padding:5px 8px;border-radius:20px;background:#eef1ff;color:#5147b7;font-size:10px;font-weight:850}
+.library-cover-fallback{position:relative;z-index:1;width:100%;height:100%;min-height:160px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#1748b5,#6754d9);color:#fff}
+.library-cover-fallback small{font-size:9px;font-weight:900;letter-spacing:1.1px;opacity:.9}
+.library-cover-fallback strong{font-size:clamp(14px,1.8vw,20px);line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere}
+.library-cover-fallback span{font-size:10px;font-weight:700;opacity:.9}
+.library-card-body{min-width:0;padding:15px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+.library-card-body h3{margin:0;color:#202c5d;font-size:16px;line-height:1.35;font-weight:850;overflow-wrap:anywhere}
+.library-meta{margin:0;color:#818aa6;font-size:11px;line-height:1.5}
+.library-card .full-button{margin-top:5px;width:auto;min-width:180px;max-width:100%;padding:10px 17px}
+.library-type{display:inline-flex;padding:5px 9px;border-radius:20px;background:#eef1ff;color:#5147b7;font-size:10px;font-weight:850;letter-spacing:.3px}
+.library-card-body .full-button+ .full-button{margin-top:3px}
 .reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .reader-frame{width:100%;height:min(78vh,900px);min-height:520px;border:1px solid #e2e6f2;border-radius:12px;background:#fff}
 .reader-fallback{padding:18px;text-align:center;color:#66708d;background:#f7f8ff;border-radius:10px;line-height:1.6}
 .video-cover{background:linear-gradient(135deg,#122b69,#5d4bc5)}
-@media(max-width:520px){.library-grid{gap:11px}.library-cover,.library-cover-fallback{min-height:155px}.library-card-body{padding:12px}.library-card-body h3{font-size:13px}.reader-frame{height:70vh;min-height:420px}}
+@media(max-width:520px){.library-grid{gap:10px}.library-card{grid-template-columns:104px minmax(0,1fr);min-height:142px;border-radius:14px}.library-cover,.library-cover-fallback{min-height:142px}.library-cover-fallback{padding:10px}.library-cover-fallback small{font-size:7px;letter-spacing:.6px}.library-cover-fallback strong{font-size:13px}.library-cover-fallback span{font-size:9px}.library-card-body{padding:11px 12px;gap:5px}.library-card-body h3{font-size:13px}.library-meta{font-size:10px}.library-card .full-button{width:100%;min-width:0;min-height:39px;padding:8px 9px;font-size:11px}.library-type{font-size:9px;padding:4px 7px}.library-grid>h3{font-size:15px;margin-top:16px}.reader-frame{height:70vh;min-height:420px}}
+@media(max-width:360px){.library-card{grid-template-columns:88px minmax(0,1fr)}.library-card-body{padding:9px}.library-card-body h3{font-size:12px}}
 
 
 /* ===== JTA Classrooms: original midnight-indigo interface ===== */
@@ -548,11 +551,11 @@ async function loadMaterials(){
     else{
       status.style.display='none';
       const general=pdfs.filter(item=>item.access_type==='general');
-      if(general.length){const heading=document.createElement('h3');heading.textContent='General Study Materials';heading.style.gridColumn='1/-1';grid.append(heading);general.forEach(item=>grid.append(createLibraryCard(item,false)));}
+      if(general.length){const heading=document.createElement('h3');heading.textContent='General Study Materials';heading.className='library-section-title';heading.style.gridColumn='1/-1';grid.append(heading);general.forEach(item=>grid.append(createLibraryCard(item,false)));}
       const assigned=pdfs.filter(item=>item.access_type==='assigned');
       const folders=new Map();
       assigned.forEach(item=>{const key=item.folder_id||item.folder_name||'assigned';if(!folders.has(key))folders.set(key,{name:item.folder_name||'My Assigned Materials',items:[]});folders.get(key).items.push(item);});
-      folders.forEach(folder=>{const heading=document.createElement('h3');heading.textContent='📁 '+folder.name;heading.style.gridColumn='1/-1';grid.append(heading);folder.items.forEach(item=>grid.append(createLibraryCard(item,false)));});
+      folders.forEach(folder=>{const heading=document.createElement('h3');heading.textContent='▣ '+folder.name;heading.className='library-section-title';heading.style.gridColumn='1/-1';grid.append(heading);folder.items.forEach(item=>grid.append(createLibraryCard(item,false)));});
     }
     if(videoStatus&&videoGrid){
       if(!videos.length)videoStatus.textContent='No video lessons have been published or assigned to you yet.';
