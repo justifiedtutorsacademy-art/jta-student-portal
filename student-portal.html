@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092B4C">
 <title>Student Portal | Justified Tutor's Academy</title>
-<meta name="jta-build" content="2026-11-30-TG-BULK-V2">
 <style>
 :root{--navy:#092B4C;--blue:#124A78;--teal:#087F8C;--gold:#E6B84A;--light:#DFF3FC;--text:#183247;--muted:#667B8C;--border:#D8E3EC}
 *{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--text);font-family:Arial,Helvetica,sans-serif}
@@ -116,6 +115,34 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
 .video-cover{background:linear-gradient(135deg,#122b69,#5d4bc5)}
 @media(max-width:520px){.library-grid{gap:11px}.library-cover,.library-cover-fallback{min-height:155px}.library-card-body{padding:12px}.library-card-body h3{font-size:13px}.reader-frame{height:70vh;min-height:420px}}
 
+
+/* ===== Lecture Zone: compact share-friendly class link layout ===== */
+#view-chat{background:#070A19;border-radius:22px;padding:22px;color:#F5F6FF;min-height:70vh}
+#view-chat .page-heading{margin:0 0 26px}
+#view-chat .page-heading h2{color:#F7F7FF;font-size:29px;letter-spacing:-.6px}
+#view-chat .page-heading p{color:#AAB0CA;font-size:14px}
+#view-chat .page-heading .eyebrow{color:#A9AFFF}
+.lecture-section-label{margin:22px 0 12px;color:#AAB0CA;font-size:12px;font-weight:850;letter-spacing:2px}
+.lecture-status{color:#AAB0CA!important;margin:8px 0 12px}
+.lecture-list{display:grid;grid-template-columns:1fr;gap:5px}
+.lecture-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;min-width:0;padding:18px 16px;background:#111632;border:1px solid #252D56;border-radius:22px;box-shadow:0 5px 16px rgba(0,0,0,.16)}
+.lecture-icon{width:68px;height:68px;border-radius:19px;display:grid;place-items:center;font-size:30px;font-weight:800}
+.telegram-icon{background:#092B4A;color:#31B5E9}
+.whatsapp-icon{background:#103B32;color:#32D889}
+.lecture-info{min-width:0}
+.lecture-info h3{margin:0;color:#F6F7FF;font-size:clamp(14px,2.2vw,18px);font-weight:850;line-height:1.3;overflow-wrap:anywhere}
+.lecture-info p{margin:5px 0 0;color:#AAB0CA;font-size:11px;font-weight:750;letter-spacing:.4px}
+.lecture-join{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:126px;min-height:62px;padding:12px 17px;border-radius:18px;background:#9BAAFF;color:#101735;text-decoration:none;font-size:16px;font-weight:850;white-space:nowrap;box-shadow:none}
+.lecture-join:hover{background:#B5C0FF;color:#101735;transform:translateY(-1px)}
+.lecture-connect{margin-top:18px;background:#302511;border:1px solid #A88A4D;border-radius:22px;color:#FFF4D6;box-shadow:none}
+.lecture-connect .card-heading h3{color:#FFF4D6}
+.lecture-connect .card-heading p,.lecture-connect .empty{color:#D7C8A5}
+.lecture-connect .card-symbol{background:#4B3A1A;color:#F2D17C}
+#view-chat>.notice{background:#151B36;border:1px solid #29345F;color:#AEB8DF;border-radius:18px;padding:17px;margin-top:18px}
+#view-chat .lecture-connect .full-button{max-width:330px}
+@media(max-width:520px){#view-chat{padding:17px 12px;border-radius:16px;margin:0 -2px}#view-chat .page-heading h2{font-size:26px}.lecture-row{grid-template-columns:58px minmax(0,1fr) auto;gap:10px;padding:13px 11px;border-radius:18px}.lecture-icon{width:56px;height:56px;border-radius:16px;font-size:25px}.lecture-info h3{font-size:14px}.lecture-info p{font-size:9px}.lecture-join{min-width:88px;min-height:52px;padding:10px 11px;border-radius:15px;font-size:13px;gap:5px}}
+@media(max-width:370px){.lecture-row{grid-template-columns:48px minmax(0,1fr) auto;gap:8px;padding:11px 8px}.lecture-icon{width:47px;height:47px}.lecture-join{min-width:76px;min-height:46px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -197,14 +224,14 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
       <div id="videosStatus" class="empty">Loading your video lessons...</div>
       <div id="videosGrid" class="library-grid"></div>
     </section>
-    <section id="view-chat" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">STUDENT COMMUNITY</span><h2>Community & Class Groups</h2><p>Join the official JTA channel and the class groups relevant to your department.</p></div><section class="card" id="telegramConnectCard">
+    <section id="view-chat" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">STUDENT COMMUNITY</span><h2>Lecture Zone</h2><p>All your class groups — join them here</p></div><section class="card lecture-connect" id="telegramConnectCard">
   <div class="card-heading"><span class="card-symbol">➤</span><div><h3>Connect your Telegram account</h3><p>Link Telegram to your JTA registration code for managed class access</p></div></div>
   <div id="telegramStatus" class="empty">Checking Telegram connection...</div>
   <div id="telegramActions" class="actions"></div>
-  <div id="telegramInvites" class="grid"></div>
+  <div id="telegramInvites" class="lecture-list"></div>
   <div class="notice">Your general information and special-seminar channel remains available after class subscription expiry. Department and subject groups require active access unless JTA grants individual access.</div>
 </section>
-<div id="communityStatus" class="empty">Loading your published JTA WhatsApp community links...</div><div id="communityGroups" class="grid"></div><div class="notice">Only use official JTA links shown here. Group membership is managed by the platform administrators. If a link has expired or you cannot join, contact JTA support.</div></section>
+<div class="lecture-section-label">YOUR GROUPS</div><div id="communityStatus" class="empty lecture-status">Loading your JTA community links...</div><div id="communityGroups" class="lecture-list"></div><div class="notice">Only use official JTA links shown here. Group membership is managed by the platform administrators. If a link has expired or you cannot join, contact JTA support.</div></section>
     <section id="view-news" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">UPDATES & ANNOUNCEMENTS</span><h2>News</h2><p>Important announcements from Justified Tutor's Academy.</p></div><div class="coming-card"><div class="coming-icon">▥</div><h3>JTA News is coming soon</h3><p>Class announcements, examination updates and important notices will be published here.</p></div></section>
     <section id="view-connect" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">GET SUPPORT</span><h2>Connect</h2><p>Find ways to reach and get support from JTA.</p></div><div class="coming-card"><div class="coming-icon">⌘</div><h3>JTA Connect is coming soon</h3><p>Support contacts and student guidance links will be added here.</p></div></section>
     <section id="view-shop" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA STORE</span><h2>Shop</h2><p>Explore learning resources and JTA materials.</p></div><div class="coming-card"><div class="coming-icon">▱</div><h3>JTA Shop is coming soon</h3><p>Approved study materials and academy items will appear here.</p></div></section>
@@ -556,30 +583,29 @@ async function loadTelegramIntegration(){
    try{
     if(!data.linked){
      const link=await apiRequest("/api/student/telegram/link",{method:"POST"});
-     status.textContent="Your secure linking link is ready. Open Telegram and press Start within 15 minutes. After the bot confirms linking, return here and tap Refresh Telegram status.";
+     status.textContent="Your secure linking link is ready. Open Telegram and press Start within 15 minutes.";
      const a=document.createElement("a");a.className="button-link full-button";a.href=link.deepLink;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open JTA Telegram Bot";
      actions.replaceChildren(a);
     }else{
      const result=await apiRequest("/api/student/telegram/invites");
      invites.replaceChildren();
-     if(!result.invites.length){status.textContent=result.subscriptionActive?"No Telegram class groups have been configured for your department yet. The JTA General channel may still be available.":"Your subscription is inactive. Only the general JTA channel is available when configured.";return;}
-     const hasClassGroups=result.invites.some(item=>item.scope!=="general");
-     status.textContent="Your eligible Telegram invitations are ready. Each invitation is single-use and expires after one hour."+(hasClassGroups?"":" Only the General channel is configured so far; JTA must register your department/subject groups under Admin > Telegram Bot Access.");
+     if(!result.invites.length){status.textContent=result.subscriptionActive?"No Telegram groups are currently assigned to your department/plan.":"Your subscription is inactive. Only the general JTA channel is available when configured.";return;}
+     status.textContent="Your eligible Telegram invitations are ready. Each invitation is single-use and expires after one hour.";
      result.invites.forEach(item=>{
-      const card=document.createElement("section");card.className="card";
+      const card=document.createElement("article");card.className="lecture-row";
+      const icon=document.createElement("span");icon.className="lecture-icon telegram-icon";icon.textContent="➤";
+      const info=document.createElement("div");info.className="lecture-info";
       const h=document.createElement("h3");h.textContent=item.title;
-      const p=document.createElement("p");p.className="empty";p.textContent=item.scope==="general"?"General information / special seminars":"JTA class access";
-      const a=document.createElement("a");a.className="button-link full-button";a.href=item.inviteUrl;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Join on Telegram";
-      card.append(h,p,a);invites.append(card);
+      const p=document.createElement("p");p.textContent="JTA · TELEGRAM";
+      info.append(h,p);
+      const a=document.createElement("a");a.className="lecture-join";a.href=item.inviteUrl;a.target="_blank";a.rel="noopener noreferrer";a.innerHTML='<span aria-hidden="true">↗</span> Join';
+      card.append(icon,info,a);invites.append(card);
      });
     }
    }catch(e){status.textContent=e.message||"Telegram action failed.";}
    finally{button.disabled=false;button.textContent=data.linked?"Generate eligible Telegram group invitations":"Link my Telegram account";}
   });
   actions.append(button);
-  const refresh=document.createElement("button");refresh.type="button";refresh.className="full-button";refresh.textContent="Refresh Telegram status";
-  refresh.addEventListener("click",()=>loadTelegramIntegration());
-  actions.append(refresh);
  }catch(e){status.textContent=e.message||"Telegram connection status could not be loaded.";}
 }
 async function loadCommunityGroups(){
@@ -590,12 +616,12 @@ async function loadCommunityGroups(){
  try{
   const data=await apiRequest("/api/student/community-groups");
   const groups=(Array.isArray(data.groups)?data.groups:[]).filter(group=>group.platform!=="telegram");
-  if(!groups.length){status.textContent="No WhatsApp community links have been published for your department yet. Telegram class groups are managed separately above through JTA Bot Access.";return}
+  if(!groups.length){status.textContent="No WhatsApp community links have been published for your department yet.";return}
   status.textContent="Your department: "+safeText(data.department)+" · "+groups.length+" official WhatsApp group link(s).";
-  groups.forEach(group=>{const card=document.createElement("section");card.className="card";
-   const head=document.createElement("div");head.className="card-heading";const icon=document.createElement("span");icon.className="card-symbol";icon.textContent="◉";
-   const info=document.createElement("div");const title=document.createElement("h3");title.textContent=group.title;const sub=document.createElement("p");sub.textContent="WhatsApp · "+(group.scope==="general"?"Official JTA community":group.scope==="department"?group.department+" department":group.department+" · "+group.subject);info.append(title,sub);head.append(icon,info);card.append(head);
-   const link=document.createElement("a");link.className="button-link full-button";link.href=group.inviteUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Join WhatsApp group";card.append(link);grid.append(card);
+  groups.forEach(group=>{const card=document.createElement("article");card.className="lecture-row";
+   const icon=document.createElement("span");icon.className="lecture-icon whatsapp-icon";icon.textContent="◉";
+   const info=document.createElement("div");info.className="lecture-info";const title=document.createElement("h3");title.textContent=group.title;const sub=document.createElement("p");sub.textContent="JTA · WHATSAPP";info.append(title,sub);
+   const link=document.createElement("a");link.className="lecture-join";link.href=group.inviteUrl;link.target="_blank";link.rel="noopener noreferrer";link.innerHTML='<span aria-hidden="true">↗</span> Join';card.append(icon,info,link);grid.append(card);
   });
  }catch(error){status.textContent=error.message||"Unable to load community links."}
 }
