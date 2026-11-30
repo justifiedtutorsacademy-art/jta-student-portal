@@ -203,7 +203,7 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
   <div id="telegramInvites" class="grid"></div>
   <div class="notice">Your general information and special-seminar channel remains available after class subscription expiry. Department and subject groups require active access unless JTA grants individual access.</div>
 </section>
-<div id="communityStatus" class="empty">Loading your JTA community links...</div><div id="communityGroups" class="grid"></div><div class="notice">Only use official JTA links shown here. Group membership is managed by the platform administrators. If a link has expired or you cannot join, contact JTA support.</div></section>
+<div id="communityStatus" class="empty">Loading your published JTA WhatsApp community links...</div><div id="communityGroups" class="grid"></div><div class="notice">Only use official JTA links shown here. Group membership is managed by the platform administrators. If a link has expired or you cannot join, contact JTA support.</div></section>
     <section id="view-news" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">UPDATES & ANNOUNCEMENTS</span><h2>News</h2><p>Important announcements from Justified Tutor's Academy.</p></div><div class="coming-card"><div class="coming-icon">▥</div><h3>JTA News is coming soon</h3><p>Class announcements, examination updates and important notices will be published here.</p></div></section>
     <section id="view-connect" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">GET SUPPORT</span><h2>Connect</h2><p>Find ways to reach and get support from JTA.</p></div><div class="coming-card"><div class="coming-icon">⌘</div><h3>JTA Connect is coming soon</h3><p>Support contacts and student guidance links will be added here.</p></div></section>
     <section id="view-shop" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA STORE</span><h2>Shop</h2><p>Explore learning resources and JTA materials.</p></div><div class="coming-card"><div class="coming-icon">▱</div><h3>JTA Shop is coming soon</h3><p>Approved study materials and academy items will appear here.</p></div></section>
@@ -555,7 +555,7 @@ async function loadTelegramIntegration(){
    try{
     if(!data.linked){
      const link=await apiRequest("/api/student/telegram/link",{method:"POST"});
-     status.textContent="Your secure linking link is ready. Open Telegram and press Start within 15 minutes.";
+     status.textContent="Your secure linking link is ready. Open Telegram and press Start within 15 minutes. After the bot confirms linking, return here and tap Refresh Telegram status.";
      const a=document.createElement("a");a.className="button-link full-button";a.href=link.deepLink;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open JTA Telegram Bot";
      actions.replaceChildren(a);
     }else{
@@ -575,6 +575,9 @@ async function loadTelegramIntegration(){
    finally{button.disabled=false;button.textContent=data.linked?"Generate eligible Telegram group invitations":"Link my Telegram account";}
   });
   actions.append(button);
+  const refresh=document.createElement("button");refresh.type="button";refresh.className="full-button";refresh.textContent="Refresh Telegram status";
+  refresh.addEventListener("click",()=>loadTelegramIntegration());
+  actions.append(refresh);
  }catch(e){status.textContent=e.message||"Telegram connection status could not be loaded.";}
 }
 async function loadCommunityGroups(){
