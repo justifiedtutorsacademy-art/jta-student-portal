@@ -175,6 +175,85 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
 .notification-card button{margin-top:10px;background:#f1f3fa;color:#344078;font-size:12px;min-height:34px;padding:7px 11px}
 .notification-empty{padding:30px 18px;text-align:center;background:#fff;border:1px dashed #cbd2e6;border-radius:16px;color:#77809a}
 @media(max-width:520px){.notification-toolbar{align-items:stretch}.notification-toolbar button{flex:1}.notification-card{padding:14px;grid-template-columns:38px minmax(0,1fr)}.notification-symbol{width:37px;height:37px}}
+
+
+/* ===== JTA colourful student menu refresh ===== */
+.sidebar{
+  background:linear-gradient(180deg,#ffffff 0%,#fbfaff 100%);
+}
+.nav-list{gap:10px}
+.nav-item{
+  position:relative;
+  min-height:56px;
+  padding:12px 13px;
+  border:1px solid transparent;
+  border-radius:15px;
+  box-shadow:0 7px 18px rgba(48,55,115,.055);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.nav-item .nav-icon{
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  font-size:19px;
+  background:rgba(255,255,255,.72);
+}
+.nav-item:nth-child(1){background:#F0EDFF;color:#5546B8}
+.nav-item:nth-child(1) .nav-icon{background:#DDD7FF;color:#5546B8}
+.nav-item:nth-child(2){background:#E8F5FF;color:#176AA8}
+.nav-item:nth-child(2) .nav-icon{background:#CDEAFF;color:#176AA8}
+.nav-item:nth-child(3){background:#FFF0F7;color:#B52D78}
+.nav-item:nth-child(3) .nav-icon{background:#FFD7EA;color:#B52D78}
+.nav-item:nth-child(4){background:#FFF6DF;color:#98620B}
+.nav-item:nth-child(4) .nav-icon{background:#FFE7A8;color:#98620B}
+.nav-item:nth-child(5){background:#E9F9EF;color:#247A49}
+.nav-item:nth-child(5) .nav-icon{background:#CFF0DA;color:#247A49}
+.nav-item:nth-child(6){background:#FFF0E7;color:#B85B26}
+.nav-item:nth-child(6) .nav-icon{background:#FFDAC5;color:#B85B26}
+.nav-item:nth-child(7){background:#EDEFFF;color:#4859B5}
+.nav-item:nth-child(7) .nav-icon{background:#D8DEFF;color:#4859B5}
+.nav-item:nth-child(8){background:#F7EDFF;color:#8744B2}
+.nav-item:nth-child(8) .nav-icon{background:#EBD6FF;color:#8744B2}
+.nav-item:nth-child(9){background:#E6FAFB;color:#087D83}
+.nav-item:nth-child(9) .nav-icon{background:#C9F0F1;color:#087D83}
+.nav-item:nth-child(10){background:#F0F3F8;color:#536174}
+.nav-item:nth-child(10) .nav-icon{background:#DFE5EF;color:#536174}
+.nav-item:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 22px rgba(48,55,115,.10);
+  filter:saturate(1.08);
+}
+.nav-item.active{
+  background:linear-gradient(105deg,#6654D9,#8172E8);
+  color:#fff;
+  border-color:#6654D9;
+  box-shadow:0 9px 20px rgba(102,84,217,.23),inset 3px 0 0 #4435B2;
+}
+.nav-item.active .nav-icon{
+  background:rgba(255,255,255,.2);
+  color:#fff;
+}
+.nav-item.active .nav-arrow{color:#fff}
+.nav-item .notification-nav-badge{
+  background:#E34B68;
+  color:#fff;
+  box-shadow:0 2px 7px rgba(227,75,104,.2);
+}
+.sidebar-footer{
+  border:1px solid #E8E3FF;
+  border-radius:16px;
+  background:linear-gradient(135deg,#F0EDFF,#FCEEFF 55%,#EAF7FF);
+  box-shadow:0 7px 18px rgba(48,55,115,.045);
+}
+@media(max-width:760px){
+  .sidebar{background:linear-gradient(180deg,#fff 0%,#fbfaff 100%)}
+  .nav-list{gap:10px}
+  .nav-item{min-height:55px;border-radius:15px}
+}
+
 </style>
 </head>
 <body>
