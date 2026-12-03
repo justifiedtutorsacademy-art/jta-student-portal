@@ -254,6 +254,54 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
   .nav-item{min-height:55px;border-radius:15px}
 }
 
+
+/* ===== JTA mobile-first study and video catalogue ===== */
+.catalogue-view{max-width:100%;margin:0 auto}
+.catalogue-heading{display:flex;align-items:center;gap:13px;margin:0 0 20px;padding:5px 0}
+.catalogue-back{flex:0 0 38px;width:38px;min-height:42px;padding:0;background:transparent!important;color:#4A168B!important;box-shadow:none!important;font-size:31px}
+.catalogue-heading-icon{flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#F0E7FF,#FFF4D8);font-size:34px}
+.catalogue-heading h2{margin:0 0 4px;color:#35106E;font-size:clamp(22px,5vw,29px);font-weight:900;letter-spacing:-.6px}
+.catalogue-heading p{margin:0;color:#55516B;font-size:12px;line-height:1.5}
+.catalogue-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 17px;padding:4px;border:1px solid #E2C9FF;border-radius:999px;background:#F8F0FF}
+.catalogue-tab{min-width:0;min-height:46px;padding:9px 7px;border-radius:999px;background:transparent!important;color:#4A168B!important;box-shadow:none!important;font-size:13px;font-weight:850}
+.catalogue-tab.active{background:linear-gradient(105deg,#4B078E,#7620C5)!important;color:#fff!important;box-shadow:0 4px 10px #4B078E35!important}
+.catalogue-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:17px}
+.catalogue-tools label{margin:0;min-width:0;padding:7px 10px;border:1px solid #DCD5EA;border-radius:12px;background:#fff;color:#3E2866;font-size:10px;font-weight:800}
+.catalogue-tools select{display:block;width:100%;min-width:0;margin-top:3px;padding:3px 0;border:0;background:transparent;color:#20143D;font:inherit;font-size:12px}
+.catalogue-tools input{grid-column:1/-1;min-height:46px;padding:10px 14px;border:1px solid #DCD5EA;border-radius:13px;background:#fff;color:#251542;font-size:13px}
+.catalogue-tools input::placeholder{color:#77718A}
+.catalogue-grid{display:grid;grid-template-columns:1fr;gap:13px}
+.catalogue-grid .library-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:142px;border:1px solid #E8DDF5;border-radius:17px;background:#fff;box-shadow:0 6px 16px rgba(56,20,99,.09)}
+.catalogue-grid .library-cover{min-height:142px;background:linear-gradient(145deg,#4B078E,#7618C4 70%,#A64AE0)}
+.catalogue-grid .library-cover-fallback{min-height:142px;padding:11px;background:linear-gradient(145deg,#4A078A 0%,#6C12B6 65%,#9638D0 100%)}
+.catalogue-grid .library-cover-fallback small{font-size:8px;color:#fff;font-weight:900;letter-spacing:.7px}
+.catalogue-grid .library-cover-fallback strong{font-size:clamp(13px,3.6vw,18px);line-height:1.12;color:#fff}
+.catalogue-grid .library-cover-fallback span{font-size:9px;color:#FFF0A8}
+.catalogue-grid .library-card-body{padding:12px 11px;gap:6px;justify-content:center}
+.catalogue-grid .library-card-body h3{font-size:clamp(13px,3.5vw,17px);line-height:1.22;color:#17122C}
+.catalogue-grid .library-meta{font-size:10px;line-height:1.4;color:#777187}
+.catalogue-grid .library-type{display:none}
+.catalogue-grid .library-card .full-button{width:100%;min-width:0;min-height:38px;margin-top:4px;padding:8px 7px;border-radius:999px;background:linear-gradient(100deg,#4B078E,#7620C5);box-shadow:0 4px 10px #4B078E24;color:#fff;font-size:12px}
+.catalogue-grid .library-card .full-button:hover{background:linear-gradient(100deg,#3C0575,#6415A8)}
+.catalogue-grid .library-card .full-button+ .full-button{margin-top:0}
+.catalogue-grid .library-card-body .full-button:not(:first-of-type){background:#F0E8FF;color:#4B1687;box-shadow:none}
+.catalogue-grid .library-card .library-cover img{object-fit:cover}
+.catalogue-view .library-section-title{margin:12px 0 0;color:#4A168B;font-size:14px;font-weight:900}
+.catalogue-view .page-heading{display:none}
+@media(max-width:390px){
+ .catalogue-heading{gap:8px}.catalogue-heading-icon{width:48px;height:48px;flex-basis:48px;font-size:28px}
+ .catalogue-heading h2{font-size:21px}.catalogue-heading p{font-size:11px}
+ .catalogue-tools{gap:6px}.catalogue-tools label{padding:6px 7px}.catalogue-tools select{font-size:11px}
+ .catalogue-grid .library-card{min-height:130px}.catalogue-grid .library-cover,.catalogue-grid .library-cover-fallback{min-height:130px}
+ .catalogue-grid .library-card-body{padding:9px 8px}
+}
+@media(min-width:761px){
+ .catalogue-view{max-width:1100px}
+ .catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalogue-grid .library-card{min-height:165px}
+ .catalogue-grid .library-cover,.catalogue-grid .library-cover-fallback{min-height:165px}
+}
+
 </style>
 </head>
 <body>
@@ -324,16 +372,44 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
       <div class="page-heading"><span class="eyebrow">MY PROGRESS</span><h2>Academic Dashboard</h2><p>A quick view of your personal JTA learning records.</p></div>
       <div class="grid"><section class="card"><h3>My Attendance Summary</h3><p class="empty">Your attendance history is available on the Home page.</p><button class="full-button" type="button" data-open-view="home">View Home & Attendance</button></section><section class="card"><h3>My Examination Records</h3><p class="empty">Your saved examination scores are available in the Test Centre.</p><button class="full-button" type="button" data-open-view="test">View Test Results</button></section></div>
     </section>
-    <section id="view-study" class="portal-view hidden">
-      <div class="page-heading"><span class="eyebrow">JTA DIGITAL LIBRARY</span><h2>Study Materials</h2><p>Browse your PDF notes, textbooks and past questions. Preview each book cover before opening it, and save eligible PDFs for offline reading.</p></div>
+    <section id="view-study" class="portal-view hidden catalogue-view">
+      <div class="catalogue-heading">
+        <button class="catalogue-back" type="button" data-open-view="home" aria-label="Back to home">←</button>
+        <div class="catalogue-heading-icon">📚</div>
+        <div><span class="eyebrow">JTA DIGITAL LIBRARY</span><h2>Study Materials</h2><p>Access well-structured summary notes, schemes, past questions and more.</p></div>
+      </div>
+      <div class="catalogue-tabs">
+        <button class="catalogue-tab active" type="button" data-catalogue-tab="study">▣ <span>Materials (Notes)</span></button>
+        <button class="catalogue-tab" type="button" data-catalogue-tab="videos">▶ <span>Video Lessons</span></button>
+      </div>
+      <div class="catalogue-tools" data-catalogue-tools="study">
+        <label>Department<select id="materialsDepartment"><option value="">All Departments</option></select></label>
+        <label>Subject<select id="materialsSubject"><option value="">All Subjects</option></select></label>
+        <label>Sort by<select id="materialsSort"><option value="latest">Latest</option><option value="az">A–Z</option></select></label>
+        <input id="materialsSearch" type="search" placeholder="⌕  Search materials, e.g. Chemical Combination..." aria-label="Search materials">
+      </div>
       <div id="materialsStatus" class="empty">Loading your JTA study materials...</div>
-      <div id="materialsGrid" class="library-grid"></div>
+      <div id="materialsGrid" class="library-grid catalogue-grid"></div>
       <section id="jtaReader" class="card" hidden><div class="reader-toolbar"><strong id="readerTitle">Reading material</strong><div class="actions"><a id="readerOpenNew" class="button-link" href="#" target="_blank" rel="noopener">Open in new tab</a><button type="button" id="closeReader">Close reader</button></div></div><div id="readerBody"></div></section>
     </section>
-    <section id="view-videos" class="portal-view hidden">
-      <div class="page-heading"><span class="eyebrow">LEARN FROM EXPERTS</span><h2>Video Lessons</h2><p>Watch JTA lessons organised by subject and topic. Choose a lesson to play it here.</p></div>
+    <section id="view-videos" class="portal-view hidden catalogue-view">
+      <div class="catalogue-heading">
+        <button class="catalogue-back" type="button" data-open-view="home" aria-label="Back to home">←</button>
+        <div class="catalogue-heading-icon">🎬</div>
+        <div><span class="eyebrow">LEARN FROM EXPERTS</span><h2>Video Lessons</h2><p>Watch JTA lessons organised by department, subject and topic.</p></div>
+      </div>
+      <div class="catalogue-tabs">
+        <button class="catalogue-tab" type="button" data-catalogue-tab="study">▣ <span>Materials (Notes)</span></button>
+        <button class="catalogue-tab active" type="button" data-catalogue-tab="videos">▶ <span>Video Lessons</span></button>
+      </div>
+      <div class="catalogue-tools" data-catalogue-tools="videos">
+        <label>Department<select id="videosDepartment"><option value="">All Departments</option></select></label>
+        <label>Subject<select id="videosSubject"><option value="">All Subjects</option></select></label>
+        <label>Sort by<select id="videosSort"><option value="latest">Latest</option><option value="az">A–Z</option></select></label>
+        <input id="videosSearch" type="search" placeholder="⌕  Search video lessons..." aria-label="Search video lessons">
+      </div>
       <div id="videosStatus" class="empty">Loading your video lessons...</div>
-      <div id="videosGrid" class="library-grid"></div>
+      <div id="videosGrid" class="library-grid catalogue-grid"></div>
     </section>
     <section id="view-chat" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA LEARNING NETWORK</span><h2>Your Classrooms</h2><p>Your official JTA learning spaces, gathered in one place. Choose a group to open its invitation.</p></div><section class="card lecture-connect" id="telegramConnectCard">
   <div class="card-heading"><span class="card-symbol">➤</span><div><h3>Activate your Telegram access</h3><p>Connect your Telegram account once to receive your approved class invitations.</p></div></div>
@@ -658,32 +734,98 @@ function startOfflineOnlyPortal(){
   }
   loadMaterials();
 }
+
+let jtaCatalogueMaterials=[];
+let jtaCatalogueVideos=[];
+function populateCatalogueFilters(kind,items){
+  const dep=document.getElementById(kind+'Department'),sub=document.getElementById(kind+'Subject');
+  if(!dep||!sub)return;
+  const currentDep=dep.value,currentSub=sub.value;
+  const unique=(key)=>[...new Set(items.map(x=>String(x[key]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  dep.replaceChildren(new Option('All Departments',''));
+  unique('department').forEach(v=>dep.add(new Option(v,v)));
+  sub.replaceChildren(new Option('All Subjects',''));
+  unique('subject').forEach(v=>sub.add(new Option(v,v)));
+  if([...dep.options].some(o=>o.value===currentDep))dep.value=currentDep;
+  if([...sub.options].some(o=>o.value===currentSub))sub.value=currentSub;
+}
+function renderCatalogue(kind){
+  const isVideo=kind==='videos',items=isVideo?jtaCatalogueVideos:jtaCatalogueMaterials;
+  const grid=document.getElementById(isVideo?'videosGrid':'materialsGrid');
+  const status=document.getElementById(isVideo?'videosStatus':'materialsStatus');
+  if(!grid||!status)return;
+  const dep=document.getElementById(kind+'Department')?.value||'';
+  const subject=document.getElementById(kind+'Subject')?.value||'';
+  const query=(document.getElementById(kind+'Search')?.value||'').trim().toLowerCase();
+  const sort=document.getElementById(kind+'Sort')?.value||'latest';
+  let filtered=items.filter(item=>
+    (!dep||String(item.department||'')===dep)&&
+    (!subject||String(item.subject||'')===subject)&&
+    (!query||[item.title,item.description,item.subject,item.department,item.folder_name].some(v=>String(v||'').toLowerCase().includes(query)))
+  );
+  if(sort==='az')filtered.sort((a,b)=>String(a.title||'').localeCompare(String(b.title||'')));
+  grid.replaceChildren();
+  if(!filtered.length){
+    status.style.display='block';
+    status.textContent=items.length?'No items match these filters. Try another subject or search term.':(isVideo?'No video lessons have been published or assigned to you yet.':'No PDF study materials have been published or assigned to you yet.');
+    return;
+  }
+  status.style.display='none';
+  const general=filtered.filter(item=>item.access_type==='general');
+  const assigned=filtered.filter(item=>item.access_type!=='general');
+  if(general.length){
+    const heading=document.createElement('h3');heading.textContent=isVideo?'All Video Lessons':'All Notes';heading.className='library-section-title';grid.append(heading);
+    general.forEach(item=>grid.append(createLibraryCard(item,isVideo)));
+  }
+  if(assigned.length){
+    const folders=new Map();
+    assigned.forEach(item=>{const key=item.folder_id||item.folder_name||'assigned';if(!folders.has(key))folders.set(key,{name:item.folder_name||'My Assigned Materials',items:[]});folders.get(key).items.push(item);});
+    folders.forEach(folder=>{
+      const heading=document.createElement('h3');heading.textContent=folder.name;heading.className='library-section-title';grid.append(heading);
+      folder.items.forEach(item=>grid.append(createLibraryCard(item,isVideo)));
+    });
+  }
+}
+function setupCatalogueControls(){
+  ['study','videos'].forEach(kind=>{
+    ['Department','Subject','Sort','Search'].forEach(suffix=>{
+      const el=document.getElementById(kind+suffix);
+      if(el&&!el.dataset.catalogueBound){
+        el.dataset.catalogueBound='1';
+        el.addEventListener(suffix==='Search'?'input':'change',()=>renderCatalogue(kind));
+      }
+    });
+  });
+  document.querySelectorAll('[data-catalogue-tab]').forEach(button=>{
+    if(button.dataset.bound)return;button.dataset.bound='1';
+    button.addEventListener('click',()=>showView(button.dataset.catalogueTab));
+  });
+}
+
 async function loadMaterials(){
   const status=document.getElementById('materialsStatus'),grid=document.getElementById('materialsGrid');
   const videoStatus=document.getElementById('videosStatus'),videoGrid=document.getElementById('videosGrid');
   status.style.display='block';status.textContent='Loading your JTA study materials...';grid.replaceChildren();
   if(videoGrid)videoGrid.replaceChildren();
-  if(!sessionStorage.getItem('jta_student_token')){await renderOfflineMaterials();if(videoStatus)videoStatus.textContent='Sign in while connected to load your video lessons.';return;}
+  setupCatalogueControls();
+  if(!sessionStorage.getItem('jta_student_token')){
+    await renderOfflineMaterials();
+    if(videoStatus)videoStatus.textContent='Sign in while connected to load your video lessons.';
+    return;
+  }
   try{
     const data=await apiRequest('/api/materials'),materials=data.materials||[];
     await purgeExpiredOfflineMaterials().catch(()=>{});
-    const videos=materials.filter(item=>!!item.youtube_video_id||String(item.mime_type||'').startsWith('video/'));
-    const pdfs=materials.filter(item=>!videos.includes(item));
-    if(!pdfs.length){status.textContent='No PDF study materials have been published or assigned to you yet.';}
-    else{
-      status.style.display='none';
-      const general=pdfs.filter(item=>item.access_type==='general');
-      if(general.length){const heading=document.createElement('h3');heading.textContent='General Study Materials';heading.className='library-section-title';heading.style.gridColumn='1/-1';grid.append(heading);general.forEach(item=>grid.append(createLibraryCard(item,false)));}
-      const assigned=pdfs.filter(item=>item.access_type==='assigned');
-      const folders=new Map();
-      assigned.forEach(item=>{const key=item.folder_id||item.folder_name||'assigned';if(!folders.has(key))folders.set(key,{name:item.folder_name||'My Assigned Materials',items:[]});folders.get(key).items.push(item);});
-      folders.forEach(folder=>{const heading=document.createElement('h3');heading.textContent='▣ '+folder.name;heading.className='library-section-title';heading.style.gridColumn='1/-1';grid.append(heading);folder.items.forEach(item=>grid.append(createLibraryCard(item,false)));});
-    }
-    if(videoStatus&&videoGrid){
-      if(!videos.length)videoStatus.textContent='No video lessons have been published or assigned to you yet.';
-      else{videoStatus.style.display='none';videos.forEach(item=>videoGrid.append(createLibraryCard(item,true)));}
-    }
-  }catch(error){await renderOfflineMaterials(error.message||'Could not load learning materials.');if(videoStatus)videoStatus.textContent=error.message||'Could not load video lessons.';}
+    jtaCatalogueVideos=materials.filter(item=>!!item.youtube_video_id||String(item.mime_type||'').startsWith('video/'));
+    jtaCatalogueMaterials=materials.filter(item=>!jtaCatalogueVideos.includes(item));
+    populateCatalogueFilters('study',jtaCatalogueMaterials);
+    populateCatalogueFilters('videos',jtaCatalogueVideos);
+    renderCatalogue('study');
+    renderCatalogue('videos');
+  }catch(error){
+    await renderOfflineMaterials(error.message||'Could not load learning materials.');
+    if(videoStatus)videoStatus.textContent=error.message||'Could not load video lessons.';
+  }
 }
 document.getElementById("attendanceForm").addEventListener("submit",async function(event){
   event.preventDefault();if(!token){showStatus("Please log in before marking attendance.");return}
@@ -777,6 +919,7 @@ function showView(name,updateAddress=true){
   const target=document.getElementById("view-"+name);
   if(target)target.classList.remove("hidden");
   document.querySelectorAll(".nav-item").forEach(button=>button.classList.toggle("active",button.dataset.view===name));
+  document.querySelectorAll("[data-catalogue-tab]").forEach(button=>button.classList.toggle("active",button.dataset.catalogueTab===name));
   if(updateAddress){
     const nextHash="#"+name;
     if(window.location.hash!==nextHash)history.replaceState(null,"",nextHash);
