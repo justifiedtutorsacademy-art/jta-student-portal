@@ -380,6 +380,114 @@ footer{background:#17245B;color:#DDE2FF;font-size:11px;line-height:2}footer stro
   .catalogue-grid .library-card .library-type{display:none}
 }
 
+
+/* ===== JTA catalogue polish: remove automatic refresh banner ===== */
+#refreshButton{display:none!important}
+#status{margin:0!important}
+@media(max-width:760px){
+  main.main-content{padding-top:14px!important;margin-top:0!important}
+  .catalogue-heading{margin:0 0 14px;padding:0;align-items:center}
+  .catalogue-heading-icon{background:linear-gradient(145deg,#F0E7FF,#FFF1C7);border:1px solid #E6D8FA}
+  .catalogue-heading h2{color:#35106E}
+  .catalogue-heading p{max-width:34ch}
+  .catalogue-tabs{margin-bottom:13px}
+  .catalogue-tools{margin-bottom:13px}
+  .catalogue-grid{gap:10px}
+  .catalogue-grid .library-card{box-shadow:0 4px 13px rgba(56,20,99,.075)}
+}
+
+
+/* ===== JTA GLOBAL BRAND THEME: ROYAL BLUE + PURPLE + WHITE ===== */
+:root{
+  --navy:#35106E;
+  --blue:#1554BD;
+  --teal:#792DC0;
+  --gold:#F6D64A;
+  --light:#F4F2FF;
+  --text:#241642;
+  --muted:#77718D;
+  --border:#E4DDF1;
+  --jta-blue:#1554BD;
+  --jta-purple:#792DC0;
+  --jta-purple-light:#B75BDA;
+  --jta-gold:#F6D64A;
+  --jta-bg:#F5F3FF;
+}
+body{background:var(--jta-bg)!important;color:var(--text)!important}
+header,.topbar{
+  background:linear-gradient(112deg,#1554BD 0%,#3E28A6 48%,#792DC0 100%)!important;
+  color:#fff!important;border-bottom:4px solid var(--jta-gold)!important;
+}
+header h1,header p,.topbar .brand h1,.topbar .brand p{color:#fff!important}
+.logo{background:linear-gradient(140deg,#1554BD,#792DC0)!important;color:#fff!important;border:2px solid #fff!important}
+.menu-toggle{background:#F1EBFF!important;color:#4D249B!important;border:1px solid #E4D6FF!important}
+main,.main-content{background:transparent!important}
+.welcome{
+  position:relative;overflow:hidden;padding:28px 24px;border-radius:24px;
+  color:#fff;background:linear-gradient(118deg,#1554BD 0%,#3947C6 52%,#792DC0 100%)!important;
+  box-shadow:0 12px 28px rgba(65,42,156,.18)
+}
+.welcome h2,.welcome p,.welcome .eyebrow,.welcome-badge{color:#fff!important}
+.welcome .eyebrow{letter-spacing:2px}
+.welcome-badge{border:1px solid rgba(255,255,255,.35)!important;background:rgba(255,255,255,.10)!important}
+.card,.subscription-item,.profile-row,.reader-toolbar,.table-wrap{
+  background:#fff!important;border-color:#E5DDF2!important;
+  box-shadow:0 5px 18px rgba(53,16,110,.055)!important
+}
+.card h3,.card-heading h3,.profile-row strong,.subscription-item strong,
+.library-section-title,.page-heading h2{color:#35106E!important}
+.card-heading .card-symbol{
+  color:#792DC0!important;background:#F0E8FF!important;border-radius:14px
+}
+.card-heading p,.profile-row span,.subscription-item span,.library-meta{color:#77718D!important}
+button,.button,.button-link,.full-button,.gold-button{
+  background:linear-gradient(105deg,#1554BD 0%,#792DC0 100%)!important;
+  color:#fff!important;border:0!important;
+  box-shadow:0 5px 13px rgba(82,37,165,.17)!important
+}
+button:hover,.button:hover,.full-button:hover{filter:brightness(1.06)}
+.gold-button{background:linear-gradient(105deg,#1554BD,#792DC0)!important}
+input,select,textarea{
+  border:1px solid #DCD2ED!important;background:#fff!important;color:#251543!important
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #B75BDA!important;outline-offset:1px
+}
+label{color:#4D248B!important}
+.nav-item{border-color:transparent!important}
+.nav-item.active{
+  background:linear-gradient(105deg,#1554BD,#792DC0)!important;color:#fff!important
+}
+.nav-item.active .nav-icon{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.sidebar-footer,.premium-note{
+  background:linear-gradient(120deg,#F0E9FF,#EAF0FF 60%,#FFF9E4)!important;
+  border:1px solid #E3D5F4!important;color:#4B268B!important
+}
+.subscription-item{border:1px solid #E6DFF1!important;border-radius:15px}
+.status{border:1px solid #DCCEF1}
+.notice{background:#FFF8DC!important;color:#735512!important;border:1px solid #F3E2A0}
+.empty{color:#77718D!important}
+th{background:#EEE8FF!important;color:#421A84!important}
+td{border-color:#ECE6F5!important}
+footer{background:linear-gradient(105deg,#1554BD,#792DC0)!important;border-top:4px solid #F6D64A!important;color:#fff!important}
+footer strong{color:#FFE46B!important}
+.catalogue-view .catalogue-heading h2{color:#35106E!important}
+.catalogue-heading-icon{background:linear-gradient(145deg,#E9E2FF,#FFF2C9)!important}
+.catalogue-tabs{background:#F5ECFF!important;border-color:#DCC5F4!important}
+.catalogue-tab{color:#4A168B!important}
+.catalogue-tab.active{background:linear-gradient(105deg,#1554BD,#792DC0)!important;color:#fff!important}
+.catalogue-tools label{border-color:#DED4EE!important;background:#fff!important;color:#4D248B!important}
+.catalogue-grid .library-card{border-color:#E4D8F0!important}
+.catalogue-grid .library-cover-fallback{background:linear-gradient(145deg,#1554BD 0%,#5B22B2 58%,#B75BDA 100%)!important}
+.catalogue-grid .library-card .full-button{background:linear-gradient(100deg,#1554BD,#792DC0)!important}
+.catalogue-grid .library-card-body .full-button:not(:first-of-type){background:#F0E8FF!important;color:#4B1687!important}
+.premium-tag{background:#FFF2BD!important;color:#765400!important}
+@media(max-width:760px){
+  body{background:#F5F3FF!important}
+  .welcome{border-radius:22px;padding:24px 19px}
+  .card{border-radius:18px}
+}
+
 </style>
 </head>
 <body>
@@ -604,7 +712,7 @@ async function loadPortal(){
     renderTable(document.getElementById("scoresList"),[
       {key:"test_name",label:"Test"},{key:"score",label:"Score"},{key:"max_score",label:"Maximum"},{key:"taken_at",label:"Date"}
     ],data.scores||[],"No test scores have been added yet.");
-    showStatus("Your student information has been loaded.",true);
+    statusBox.style.display="none";
   }catch(error){if(!sessionStorage.getItem("jta_student_token"))return;showStatus(error.message+" If your session has expired, log in again.")}
   finally{refreshButton.disabled=false;refreshButton.textContent="Refresh My Information"}
 }
