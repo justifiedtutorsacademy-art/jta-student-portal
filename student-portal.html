@@ -43,6 +43,7 @@ body{background:#F5F7FF;color:var(--jta-ink);font-family:Inter,ui-sans-serif,sys
 .topbar-inner{min-height:88px;max-width:1440px;padding:0 24px}
 .brand{gap:14px}.brand h1{font-size:clamp(15px,2.2vw,21px);font-weight:850;letter-spacing:.65px;color:#1A285B}.brand p{font-size:11px;font-weight:850;letter-spacing:1.05px;text-transform:uppercase;color:#6654D9}
 .logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#2860E6 0%,#6654D9 75%,#8A79F0 100%);box-shadow:0 9px 22px rgba(77,82,205,.25);font-size:17px;letter-spacing:-.7px}
+.jta-brand-logo{display:block;object-fit:contain;padding:2px;background:#fff;border:1px solid #e6e4ff;border-radius:15px}
 .menu-toggle{background:#F0F2FF;color:#4C49B8;border:1px solid #E5E7FA}
 .header-logout{border:1px solid #E5E7F4;background:#F5F6FC;color:#334078;border-radius:12px;padding:11px 19px}
 .portal-layout{max-width:1440px;min-height:calc(100vh - 88px)}
@@ -531,7 +532,7 @@ footer strong{color:#FFE46B!important}
 <header class="topbar">
   <div class="topbar-inner">
     <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
-    <div class="brand"><div class="logo">JTA</div><div><h1>JUSTIFIED TUTOR'S ACADEMY</h1><p>300+ IN JAMB IS OUR CALLING</p></div></div>
+    <div class="brand"><img class="logo jta-brand-logo" src="jta-logo.png" alt="Justified Tutors Academy logo"><div><h1>JUSTIFIED TUTORS ACADEMY</h1><p>300+ IN JAMB IS OUR CALLING</p></div></div>
     <button id="headerLogout" class="header-logout" type="button">Log Out</button>
   </div>
 </header>
