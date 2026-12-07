@@ -120,7 +120,7 @@ button:hover{filter:brightness(1.05);transform:translateY(-1px)}button:active{tr
           <div class="field"><label for="phone">Student phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="25" placeholder="e.g. 08012345678"></div>
           <div class="field"><label for="parentPhone">Parent/guardian phone *</label><input id="parentPhone" name="parentPhone" type="tel" required maxlength="25" placeholder="Parent or guardian number"></div>
           <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
-          <div class="field"><label for="department">Department/category *</label><select id="department" name="department" required><option value="">Choose your category</option><option>Medical</option><option>Engineering</option><option>Law and Pure Arts</option><option>English Literature, Economics and Government</option><option>Commercial 1</option><option>Commercial 2</option><option>IRS</option><option>Other</option></select></div>
+          <div class="field"><label for="department">Department/category *</label><select id="department" name="department" required><option value="">Choose your department</option><option value="Science">Science</option><option value="Arts">Arts</option><option value="Commercial">Commercial</option></select></div>
         </div>
  
         <div class="section-label">02 · Data and network</div>
@@ -173,7 +173,18 @@ form.addEventListener("submit",async(event)=>{
  if(passwordValue.length===0){showStatus("Enter a password to continue.","err");passwordInput.focus();return;}
  if(passwordValue!==confirmPasswordInput.value){showStatus("The passwords do not match.","err");confirmPasswordInput.focus();return;}
  if(!photoData){showStatus("Please select a picture and wait for its preview.","err");return;}
- const payload={fullName:form.fullName.value.trim(),phone:form.phone.value.trim(),parentPhone:form.parentPhone.value.trim(),dataPhone:form.dataPhone.value.trim(),network:form.network.value,email:form.email.value.trim().toLowerCase(),department:form.department.value,password:passwordValue,photoData:photoData,photoMime:photoMime};
+ const payload={
+  fullName:document.getElementById("fullName").value.trim(),
+  phone:document.getElementById("phone").value.trim(),
+  parentPhone:document.getElementById("parentPhone").value.trim(),
+  dataPhone:document.getElementById("dataPhone").value.trim(),
+  network:document.getElementById("network").value,
+  email:document.getElementById("email").value.trim().toLowerCase(),
+  department:document.getElementById("department").value,
+  password:passwordValue,
+  photoData:photoData,
+  photoMime:photoMime
+ };
  submitBtn.disabled=true;submitBtn.textContent="Submitting…";showStatus("Submitting your application. Please keep this page open.","info");
  try{
   const response=await fetch(API_BASE+"/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
