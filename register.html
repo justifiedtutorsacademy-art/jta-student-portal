@@ -156,6 +156,8 @@ button:hover{filter:brightness(1.05);transform:translateY(-1px)}button:active{tr
 const API_BASE = "https://jta-student-backend.justifiedtutorsacademy.workers.dev";
 const WELCOME_URL = "portal-welcome.html";
 const form=document.getElementById("registrationForm"),photo=document.getElementById("photo"),preview=document.getElementById("preview"),statusBox=document.getElementById("status"),submitBtn=document.getElementById("submitBtn");
+const passwordInput=document.getElementById("password");
+const confirmPasswordInput=document.getElementById("confirmPassword");
 let photoData=null,photoMime=null;
 function showStatus(message,type){statusBox.textContent=message;statusBox.className="status show "+type;}
 photo.addEventListener("change",()=>{
@@ -167,9 +169,11 @@ photo.addEventListener("change",()=>{
 });
 form.addEventListener("submit",async(event)=>{
  event.preventDefault();if(!form.reportValidity())return;
- if(form.password.value!==form.confirmPassword.value){showStatus("The passwords do not match.","err");return;}
+ const passwordValue=passwordInput.value;
+ if(passwordValue.length===0){showStatus("Enter a password to continue.","err");passwordInput.focus();return;}
+ if(passwordValue!==confirmPasswordInput.value){showStatus("The passwords do not match.","err");confirmPasswordInput.focus();return;}
  if(!photoData){showStatus("Please select a picture and wait for its preview.","err");return;}
- const payload={fullName:form.fullName.value.trim(),phone:form.phone.value.trim(),parentPhone:form.parentPhone.value.trim(),dataPhone:form.dataPhone.value.trim(),network:form.network.value,email:form.email.value.trim().toLowerCase(),department:form.department.value,password:form.password.value,photoData:photoData,photoMime:photoMime};
+ const payload={fullName:form.fullName.value.trim(),phone:form.phone.value.trim(),parentPhone:form.parentPhone.value.trim(),dataPhone:form.dataPhone.value.trim(),network:form.network.value,email:form.email.value.trim().toLowerCase(),department:form.department.value,password:passwordValue,photoData:photoData,photoMime:photoMime};
  submitBtn.disabled=true;submitBtn.textContent="Submitting…";showStatus("Submitting your application. Please keep this page open.","info");
  try{
   const response=await fetch(API_BASE+"/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
