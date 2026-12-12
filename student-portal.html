@@ -664,7 +664,7 @@ footer strong{color:#FFE46B!important}
       <button class="nav-item" data-view="chat"><span class="nav-icon">▤</span>Community & Class Groups</button>
       <button class="nav-item" data-view="news"><span class="nav-icon">🔔</span> Notification Centre <span id="notificationNavBadge" class="notification-nav-badge hidden">0</span></button>
       <button class="nav-item" data-view="connect"><span class="nav-icon">⌘</span>Connect <span class="nav-arrow">⌄</span></button>
-      <button class="nav-item" data-view="shop"><span class="nav-icon">▱</span>Shop <span class="nav-arrow">⌄</span></button>
+      <button class="nav-item" data-view="shop"><span class="nav-icon">📶</span>2GB DATA WEEKLY REQUEST</button>
       <button class="nav-item" data-view="dashboard"><span class="nav-icon">⋯</span>Dash</button>
       <button class="nav-item" data-view="download"><span class="nav-icon">⇩</span>Download JTA</button>
     </nav>
@@ -692,11 +692,7 @@ footer strong{color:#FFE46B!important}
           <div class="profile-row"><span>Department</span><strong id="department">Loading...</strong></div>
           <button id="refreshButton" class="full-button" type="button">Refresh My Information</button>
         </section>
-        <section class="card"><div class="card-heading"><span class="card-symbol">✓</span><div><h3>Class Attendance</h3><p>Record your attendance for a class</p></div></div>
-          <p class="empty">Select the class date and record your attendance. The server records the time your attendance is submitted.</p>
-          <form id="attendanceForm"><label for="classDate">Class Date</label><input id="classDate" type="date" required><button id="attendanceButton" class="full-button gold-button" type="submit">Mark Attendance</button></form>
-          <div class="notice">Please mark attendance only when attending the actual class. Attendance can be recorded once per class date.</div>
-        </section>
+        <section class="card"><div class="card-heading"><span class="card-symbol">✓</span><div><h3>Today's Class Attendance</h3><p>Attendance opens only during your department's official class sessions (Nigeria time).</p></div></div><div id="jtaTodaySessions" class="empty">Loading today's timetable...</div><div class="notice">Daily attendance is counted when you attend at least one scheduled session. The server verifies the exact time.</div></section>
         <section class="card"><div class="card-heading"><span class="card-symbol">▦</span><div><h3>My Attendance History</h3><p>Your recorded class attendance</p></div></div><div id="attendanceList" class="empty">Loading attendance records...</div></section>
         <section class="card quick-card"><div class="card-heading"><span class="card-symbol">▣</span><div><h3>Continue Learning</h3><p>Access your JTA examination area</p></div></div><p class="empty">Take your weekly CBT examination and review your saved test scores.</p><button type="button" class="full-button" data-open-view="test">Open Test Centre</button></section>
       </div>
@@ -807,7 +803,7 @@ footer strong{color:#FFE46B!important}
 <div class="notification-toolbar"><div><strong id="notificationUnreadSummary">Your latest updates</strong><p id="notificationLastUpdated">Notifications are loaded from JTA.</p></div><button id="notificationRefresh" type="button">↻ Refresh</button><button id="notificationMarkAll" type="button">Mark all as read</button></div>
 <div id="notificationStatus" class="notification-status" role="status" aria-live="polite">Loading your notifications...</div><div id="notificationList" class="notification-list"></div></section>
     <section id="view-connect" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">GET SUPPORT</span><h2>Connect</h2><p>Find ways to reach and get support from JTA.</p></div><div class="coming-card"><div class="coming-icon">⌘</div><h3>JTA Connect is coming soon</h3><p>Support contacts and student guidance links will be added here.</p></div></section>
-    <section id="view-shop" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA STORE</span><h2>Shop</h2><p>Explore learning resources and JTA materials.</p></div><div class="coming-card"><div class="coming-icon">▱</div><h3>JTA Shop is coming soon</h3><p>Approved study materials and academy items will appear here.</p></div></section>
+    <section id="view-shop" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">JTA STUDENT REWARD</span><h2>2GB DATA WEEKLY REQUEST</h2><p>Earn your weekly data reward through strong mock performance and consistent attendance.</p></div><section class="card"><h2>2GB WEEKLY DATA REWARD</h2><p>Minimum combined weekly mock score: <strong>250/400</strong>. Perfect daily attendance: <strong>Sunday–Saturday (7 days)</strong>.</p><div id="jtaRewardStatus" class="notice">Checking your eligibility...</div><div id="jtaRewardDetails"></div><button id="jtaDataRequestButton" class="full-button gold-button" type="button" disabled>REQUEST MY 2GB DATA</button><p class="notice">Requests open Sunday 8:00 PM and close Monday 8:00 PM. The weekly mock closes Monday 5:00 PM. Distribution is scheduled for Tuesday.</p></section></section>
     <section id="view-download" class="portal-view hidden"><div class="page-heading"><span class="eyebrow">LEARN ON THE GO</span><h2>Download JTA</h2><p>Quick access to JTA from your device.</p></div><div class="coming-card"><div class="coming-icon">⇩</div><h3>JTA app download is coming soon</h3><p>When an official app or installable portal is ready, its safe download instructions will be posted here.</p></div></section>
     <div class="mobile-logout"><button id="logoutButton" type="button">Log Out</button></div>
   </main>
@@ -909,6 +905,7 @@ async function loadPortal(){
     renderTable(document.getElementById("scoresList"),[
       {key:"test_name",label:"Test"},{key:"score",label:"Score"},{key:"max_score",label:"Maximum"},{key:"taken_at",label:"Date"}
     ],data.scores||[],"No test scores have been added yet.");
+    await loadJtaAttendance();
     statusBox.style.display="none";
   }catch(error){if(!sessionStorage.getItem("jta_student_token"))return;showStatus(error.message+" If your session has expired, log in again.")}
   finally{refreshButton.disabled=false;refreshButton.textContent="Refresh My Information"}
@@ -1210,14 +1207,27 @@ async function loadMaterials(){
     if(videoStatus)videoStatus.textContent=error.message||'Could not load video lessons.';
   }
 }
-document.getElementById("attendanceForm").addEventListener("submit",async function(event){
-  event.preventDefault();if(!token){showStatus("Please log in before marking attendance.");return}
-  const classDate=document.getElementById("classDate").value;if(!classDate){showStatus("Please select the class date.");return}
-  attendanceButton.disabled=true;attendanceButton.textContent="Submitting...";
-  try{await apiRequest("/api/attendance",{method:"POST",body:JSON.stringify({classDate})});showStatus("Attendance submitted successfully.",true);await loadPortal()}
-  catch(error){showStatus(error.message)}
-  finally{attendanceButton.disabled=false;attendanceButton.textContent="Mark Attendance"}
-});
+async function loadJtaAttendance(){
+ const box=document.getElementById('jtaTodaySessions');if(!box)return;
+ try{const d=await apiRequest('/api/jta-reward/attendance');box.replaceChildren();
+  (d.sessions||[]).forEach(session=>{const row=document.createElement('div');row.className='item';row.style.cssText='padding:14px;margin:10px 0;border:1px solid #dce2f2;border-radius:12px';
+   const title=document.createElement('strong');title.textContent=session.subject+' · '+session.opens+'–'+session.closes;row.append(title);
+   const status=document.createElement('p');status.textContent=session.status==='present'?'Attendance recorded':session.canAttend?'Attendance is open now':'Not currently open';row.append(status);
+   const btn=document.createElement('button');btn.type='button';btn.className='full-button gold-button';btn.textContent=session.status==='present'?'Present ✓':'Mark '+session.subject+' Attendance';btn.disabled=!session.canAttend||session.status==='present';
+   btn.addEventListener('click',async()=>{btn.disabled=true;try{await apiRequest('/api/jta-reward/attendance',{method:'POST',body:JSON.stringify({sessionKey:session.key})});showStatus('Attendance recorded successfully.',true);await loadJtaAttendance();}catch(e){showStatus(e.message);btn.disabled=false;}});row.append(btn);box.append(row);
+  });if(!(d.sessions||[]).length)box.textContent='No class sessions are scheduled today.';
+ }catch(e){box.textContent=e.message||'Could not load attendance sessions.';}
+}
+async function loadJtaReward(){const status=document.getElementById('jtaRewardStatus');if(!status)return;const btn=document.getElementById('jtaDataRequestButton');btn.disabled=true;
+ try{const d=await apiRequest('/api/jta-reward/request');const details=document.getElementById('jtaRewardDetails');details.replaceChildren();
+  const lines=[['Weekly mock score',d.score==null?'Not recorded':d.score+'/400'],['Attendance days',d.attendanceDays+'/7'],['Registered phone',d.phone||'Not available'],['Network',d.network||'Not available'],['Request window',d.windowOpen?'OPEN':'CLOSED']];
+  lines.forEach(([a,b])=>{const p=document.createElement('p');p.textContent=a+': '+b;details.append(p)});
+  status.textContent=d.request?'Your request status: '+d.request.status:(d.qualified?'You meet the score and attendance requirements.': 'Not yet eligible. You need at least 250/400 and attendance on all seven days of the previous week.');
+  btn.disabled=!d.windowOpen||!d.qualified||!!d.request;btn.textContent=d.request?'REQUEST ALREADY SUBMITTED':'REQUEST MY 2GB DATA';
+  btn.onclick=async()=>{btn.disabled=true;try{const r=await apiRequest('/api/jta-reward/request',{method:'POST',body:'{}'});status.textContent=r.message;await loadJtaReward();}catch(e){status.textContent=e.message;btn.disabled=false;}};
+ }catch(e){status.textContent=e.message||'Unable to check reward eligibility.';}
+}
+document.querySelector('[data-view="shop"]')?.addEventListener('click',loadJtaReward);
 refreshButton.addEventListener("click",loadPortal);
 const refreshScoresButton=document.getElementById("refreshScoresButton");
 if(refreshScoresButton)refreshScoresButton.addEventListener("click",async()=>{
@@ -1226,8 +1236,7 @@ if(refreshScoresButton)refreshScoresButton.addEventListener("click",async()=>{
   try{await loadPortal();showStatus("Your examination results have been refreshed from JTA.",true);}
   finally{refreshScoresButton.disabled=false;refreshScoresButton.textContent="Refresh My Results";}
 });
-const today=new Date();
-document.getElementById("classDate").value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
+
 
 function closeDrawer(){document.getElementById("sideDrawer").classList.remove("open");document.getElementById("drawerShade").classList.remove("show");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}
 function openDrawer(){document.getElementById("sideDrawer").classList.add("open");document.getElementById("drawerShade").classList.add("show");document.getElementById("menuToggle").setAttribute("aria-expanded","true")}
