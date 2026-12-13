@@ -187,14 +187,33 @@ form.addEventListener("submit",async(event)=>{
  };
  submitBtn.disabled=true;submitBtn.textContent="Submitting…";showStatus("Submitting your application. Please keep this page open.","info");
  try{
-  const response=await fetch(API_BASE+"/api/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const response=await fetch(API_BASE+"/api/register",{
+    method:"POST",mode:"cors",credentials:"omit",cache:"no-store",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  });
   const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Registration failed. Please try again.");
   const studentCode=data.studentCode||data.jtaCode||"";
   showStatus("Registration submitted successfully. "+(studentCode?"Your student code is "+studentCode+". ":"")+"Your application is awaiting academy approval. Opening the welcome page…","ok");
   form.reset();photoData=null;photoMime=null;preview.style.display="none";preview.removeAttribute("src");
   submitBtn.textContent="Registration Submitted";
   setTimeout(()=>{window.location.href=WELCOME_URL;},2500);
- }catch(error){console.error("JTA registration error:",error);showStatus("Registration was not confirmed: "+(error.message||"Please try again later."),"err");}
+ }catch(error){
+  console.error("JTA registration error:",error);
+  let message=error.message||"Please try again later.";
+  if(error instanceof TypeError && /fetch/i.test(message)){
+    try{
+      const healthResponse=await fetch(API_BASE+"/api/health",{method:"GET",mode:"cors",credentials:"omit",cache:"no-store"});
+      const healthData=await healthResponse.json().catch(()=>({}));
+      message=healthResponse.ok
+        ? "The JTA Worker is reachable, but the registration request could not be completed. Please try again; if it persists, contact the academy."
+        : "The JTA Worker responded with a server error: "+(healthData.error||("HTTP "+healthResponse.status))+". Please contact the academy.";
+    }catch(healthError){
+      message="The browser cannot reach the JTA Worker. The backend may be unavailable or its deployment/CORS configuration may be incorrect. Please try again later.";
+    }
+  }
+  showStatus("Registration was not confirmed: "+message,"err");
+ }
  finally{if(submitBtn.textContent!=="Registration Submitted"){submitBtn.disabled=false;submitBtn.textContent="Submit Registration →";}}
 });
 </script>
