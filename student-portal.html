@@ -1591,9 +1591,9 @@ function renderResult(d){$('novelScoreLine').textContent='Your score: '+d.score+
       const body=document.createElement('div');body.className='library-card-body';body.style.cssText='padding:16px;display:flex;flex-direction:column;justify-content:center;min-width:0';
       const h=document.createElement('h3');h.textContent=b.title;
       const meta=document.createElement('p');meta.className='library-meta';meta.textContent=b.department+' · '+(b.subject||'General')+' · '+b.assessment_count+' assessment(s)';
-      const read=document.createElement('button');read.className='full-button';read.textContent='Read Book';read.onclick=()=>openBook(b);
-      const newTab=document.createElement('button');newTab.className='full-button';newTab.textContent='Open in new tab';newTab.style.marginTop='8px';newTab.onclick=()=>openBookNewTab(b);
-      body.append(h,meta,read,newTab);c.append(cover,body);grid.append(c);
+      const done=document.createElement('button');done.className='full-button';done.textContent='Done reading this book';done.onclick=()=>doneReadingBook(b);
+      const newTab=document.createElement('button');newTab.className='full-button';newTab.textContent='Read Book';newTab.style.marginTop='8px';newTab.onclick=()=>openBookNewTab(b);
+      body.append(h,meta,newTab,done);c.append(cover,body);grid.append(c);
     });
   }catch(e){status.textContent=e.message||'Unable to load your books.';status.hidden=false;}
 }
@@ -1610,19 +1610,53 @@ async function openBookNewTab(b){
     setTimeout(()=>URL.revokeObjectURL(url),10*60*1000);
   }catch(err){tab.close();const status=$('premiumLibraryStatus');status.textContent=err.message||'Unable to open this book.';status.hidden=false;}
 }
-async function openBook(b){
-  $('premiumBookReader').hidden=false;$('premiumQuizCard').hidden=true;$('premiumBooksGrid').hidden=true;$('premiumReaderTitle').textContent=b.title;
+async function doneReadingBook(b){
+  const reader=$('premiumBookReader'),grid=$('premiumBooksGrid'),frame=$('premiumReaderFrame');
+  $('premiumQuizCard').hidden=true;
+  reader.hidden=false;
+  grid.hidden=true;
+  $('premiumReaderTitle').textContent=b.title+' · Assessment';
+  frame.src='about:blank';
+  frame.hidden=true;
+  const host=$('premiumAssessmentList');
+  host.replaceChildren();
+  const loading=document.createElement('p');
+  loading.textContent='Loading assessment…';
+  host.append(loading);
   try{
-    const fileResponse=await req('/api/book-library/student/book/'+b.id+'/read');const pdfBlob=await fileResponse.blob();
-    if(window._jtaBookBlobUrl)URL.revokeObjectURL(window._jtaBookBlobUrl);
-    window._jtaBookBlobUrl=URL.createObjectURL(pdfBlob);$('premiumReaderFrame').src=window._jtaBookBlobUrl;
-    const r=await req('/api/book-library/student/book/'+b.id+'/assessments'),d=await r.json(),host=$('premiumAssessmentList');
-    host.replaceChildren();const heading=document.createElement('h3');heading.textContent='Book assessments';host.append(heading);
-    (d.assessments||[]).forEach(a=>{const btn=document.createElement('button');btn.className='full-button';btn.disabled=!!a.completed;btn.textContent=a.title+' · '+a.question_count+' questions'+(a.completed?' · Completed':'');btn.onclick=()=>startAssessment(a);host.append(btn);});
-    if(!d.assessments?.length)host.append(document.createTextNode('No assessments published yet.'));
-  }catch(err){$('premiumBookReader').hidden=true;$('premiumBooksGrid').hidden=false;const status=$('premiumLibraryStatus');status.textContent=err.message||'Unable to open this book.';status.hidden=false;}
+    const response=await req('/api/book-library/student/book/'+b.id+'/assessments');
+    const data=await response.json();
+    const assessments=data.assessments||[];
+    host.replaceChildren();
+    if(!assessments.length){
+      const empty=document.createElement('p');
+      empty.textContent='No assessment has been published for this book yet.';
+      host.append(empty);
+      return;
+    }
+    if(assessments.length===1){
+      await startAssessment(assessments[0]);
+      return;
+    }
+    const heading=document.createElement('h3');
+    heading.textContent='Choose your book assessment';
+    host.append(heading);
+    assessments.forEach(a=>{
+      const button=document.createElement('button');
+      button.className='full-button';
+      button.disabled=!!a.completed;
+      button.textContent=a.title+' · '+a.question_count+' questions'+(a.completed?' · Completed':'');
+      button.onclick=()=>startAssessment(a);
+      host.append(button);
+    });
+  }catch(error){
+    host.replaceChildren();
+    const message=document.createElement('p');
+    message.textContent=error.message||'Unable to load this book assessment.';
+    host.append(message);
+  }
 }
-async function startAssessment(a){try{const r=await req('/api/book-library/student/assessment/'+a.id),d=await r.json();bookAssessment=d.assessment;bookAnswers=new Array(d.questions.length).fill(-1);$('premiumQuizTitle').textContent=bookAssessment.book_title+' · '+bookAssessment.title;$('premiumQuizQuestions').replaceChildren();d.questions.forEach((q,i)=>{const box=document.createElement('div');box.className='novel-qbox';const p=document.createElement('p');p.textContent=(i+1)+'. '+q.question;box.append(p);q.options.forEach((o,j)=>{const label=document.createElement('label');label.className='novel-option';const input=document.createElement('input');input.type='radio';input.name='bookq'+i;input.value=j;input.addEventListener('change',()=>bookAnswers[i]=j);label.append(input,document.createTextNode(String.fromCharCode(65+j)+'. '+o));box.append(label);});$('premiumQuizQuestions').append(box);});$('premiumQuizResult').textContent='Answer all questions. One submission is allowed.';$('premiumBookReader').hidden=true;$('premiumQuizCard').hidden=false;}catch(e){$('premiumQuizResult').textContent=e.message;}}$('premiumQuizForm').addEventListener('submit',async e=>{e.preventDefault();if(!bookAssessment||bookAnswers.some(x=>x<0)){$('premiumQuizResult').textContent='Please answer every question.';return;}try{const r=await req('/api/book-library/student/assessment/'+bookAssessment.id+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:bookAnswers})}),d=await r.json();$('premiumQuizResult').textContent='Score: '+d.score+'/'+d.total+'\n'+d.corrections.map((q,i)=>(i+1)+'. Correct answer: '+String.fromCharCode(65+q.correctAnswer)+'. '+q.explanation).join('\n');$('premiumQuizForm').querySelector('button[type=submit]').disabled=true;}catch(err){$('premiumQuizResult').textContent=err.message;}});async function loadPlanner(){const host=$('ultimatePlannerList');if(!host)return;try{const r=await req('/api/ultimate-planner/student/materials'),d=await r.json();host.replaceChildren();(d.materials||[]).forEach(m=>{const c=document.createElement('article');c.className='card library-card';c.style.overflow='hidden';if(m.has_cover){const img=document.createElement('img');img.alt=m.title+' cover';img.loading='lazy';img.style.cssText='width:100%;height:190px;object-fit:cover;border-radius:12px 12px 0 0;display:block';req('/api/ultimate-planner/student/material/'+m.id+'/cover').then(r=>r.blob()).then(blob=>{const u=URL.createObjectURL(blob);img.src=u;}).catch(()=>{img.hidden=true;});c.append(img);}const body=document.createElement('div');body.className='library-card-body';const h=document.createElement('h3');h.textContent=m.title;const p=document.createElement('p');p.textContent=m.department+' · '+m.subject+' · '+m.category;const b=document.createElement('button');b.className='full-button';b.textContent='Open material';b.onclick=async()=>{const f=await req('/api/ultimate-planner/student/material/'+m.id+'/read'),blob=await f.blob(),u=URL.createObjectURL(blob);window.open(u,'_blank','noopener');};body.append(h,p,b);c.append(body);host.append(c);});const plannerSection=host.closest('section.card');if(plannerSection)plannerSection.hidden=!(d.materials||[]).length;}catch(e){const plannerSection=host.closest('section.card');if(plannerSection)plannerSection.hidden=true;}}$('premiumReaderClose').onclick=()=>{$('premiumReaderFrame').src='about:blank';$('premiumBookReader').hidden=true;$('premiumBooksGrid').hidden=false;};document.querySelector('[data-view="book-library"]')?.addEventListener('click',load);document.addEventListener('jta:viewchange',e=>{if(e.detail?.view==='book-library')load();});window.addEventListener('pageshow',()=>{if(!$('view-book-library').classList.contains('hidden'))load();});
+async function startAssessment(a){try{const r=await req('/api/book-library/student/assessment/'+a.id),d=await r.json();bookAssessment=d.assessment;bookAnswers=new Array(d.questions.length).fill(-1);$('premiumQuizTitle').textContent=bookAssessment.book_title+' · '+bookAssessment.title;$('premiumQuizQuestions').replaceChildren();d.questions.forEach((q,i)=>{const box=document.createElement('div');box.className='novel-qbox';const p=document.createElement('p');p.textContent=(i+1)+'. '+q.question;box.append(p);q.options.forEach((o,j)=>{const label=document.createElement('label');label.className='novel-option';const input=document.createElement('input');input.type='radio';input.name='bookq'+i;input.value=j;input.addEventListener('change',()=>bookAnswers[i]=j);label.append(input,document.createTextNode(String.fromCharCode(65+j)+'. '+o));box.append(label);});$('premiumQuizQuestions').append(box);});$('premiumQuizResult').textContent='Answer all questions. One submission is allowed.';$('premiumBookReader').hidden=true;$('premiumQuizCard').hidden=false;}catch(e){$('premiumQuizResult').textContent=e.message;}}$('premiumQuizForm').addEventListener('submit',async e=>{e.preventDefault();if(!bookAssessment||bookAnswers.some(x=>x<0)){$('premiumQuizResult').textContent='Please answer every question.';return;}try{const r=await req('/api/book-library/student/assessment/'+bookAssessment.id+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:bookAnswers})}),d=await r.json();$('premiumQuizResult').textContent='Score: '+d.score+'/'+d.total+'\n'+d.corrections.map((q,i)=>(i+1)+'. Correct answer: '+String.fromCharCode(65+q.correctAnswer)+'. '+q.explanation).join('\n');$('premiumQuizForm').querySelector('button[type=submit]').disabled=true;}catch(err){$('premiumQuizResult').textContent=err.message;}});async function loadPlanner(){const host=$('ultimatePlannerList');if(!host)return;try{const r=await req('/api/ultimate-planner/student/materials'),d=await r.json();host.replaceChildren();(d.materials||[]).forEach(m=>{const c=document.createElement('article');c.className='card library-card';c.style.overflow='hidden';if(m.has_cover){const img=document.createElement('img');img.alt=m.title+' cover';img.loading='lazy';img.style.cssText='width:100%;height:190px;object-fit:cover;border-radius:12px 12px 0 0;display:block';req('/api/ultimate-planner/student/material/'+m.id+'/cover').then(r=>r.blob()).then(blob=>{const u=URL.createObjectURL(blob);img.src=u;}).catch(()=>{img.hidden=true;});c.append(img);}const body=document.createElement('div');body.className='library-card-body';const h=document.createElement('h3');h.textContent=m.title;const p=document.createElement('p');p.textContent=m.department+' · '+m.subject+' · '+m.category;const b=document.createElement('button');b.className='full-button';b.textContent='Open material';b.onclick=async()=>{const f=await req('/api/ultimate-planner/student/material/'+m.id+'/read'),blob=await f.blob(),u=URL.createObjectURL(blob);window.open(u,'_blank','noopener');};body.append(h,p,b);c.append(body);host.append(c);});const plannerSection=host.closest('section.card');if(plannerSection)plannerSection.hidden=!(d.materials||[]).length;}catch(e){const plannerSection=host.closest('section.card');if(plannerSection)plannerSection.hidden=true;}}$('premiumReaderClose').onclick=()=>{$('premiumReaderFrame').src='about:blank';$('premiumReaderFrame').hidden=false;$('premiumBookReader').hidden=true;$('premiumBooksGrid').hidden=false;};document.querySelector('[data-view="book-library"]')?.addEventListener('click',load);document.addEventListener('jta:viewchange',e=>{if(e.detail?.view==='book-library')load();});window.addEventListener('pageshow',()=>{if(!$('view-book-library').classList.contains('hidden'))load();});
 })();
 </script>
 </body>
