@@ -1454,7 +1454,7 @@ function renderBoosterCorrections(data){
   shell.append(done);content.append(shell);
 }
 async function loadBoosterTopicsSilently(){try{const d=await apiRequest('/api/score-booster/student');boosterTopics=d.topics||[];}catch(_){}}
-const JTA_PORTAL_VIEWS=["home","study","videos","novel","booster","test","chat","news","connect","shop","dashboard","download"];
+const JTA_PORTAL_VIEWS=["home","book-library","study","videos","novel","booster","test","chat","news","connect","shop","dashboard","download"];
 function getSavedPortalView(){
   const requested=(window.location.hash||"").replace(/^#(?:view-)?/,"").trim().toLowerCase();
   return JTA_PORTAL_VIEWS.includes(requested)?requested:"home";
