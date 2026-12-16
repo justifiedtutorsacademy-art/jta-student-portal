@@ -576,6 +576,42 @@ footer strong{color:#FFE46B!important}
 #novel-corrections .novel-review-explanation{margin-top:12px;padding:12px 14px;border-left:4px solid #6c42c5;background:#f5f1ff;border-radius:10px;font-weight:500!important}
 
 #novel-reading{font-size:13px}#novel-reading h2{font-size:18px}#novel-reading h3{font-size:15px}#novel-reading p,#novel-reading li{font-size:13px;line-height:1.65}@media(max-width:600px){#novel-reading{font-size:12px}#novel-reading h2{font-size:16px}#novel-reading h3{font-size:14px}#novel-reading p,#novel-reading li{font-size:12px;line-height:1.6}.novel-chapter-card h3{font-size:13px}.novel-chapter-card p{font-size:10px}}
+
+/* ===== Independent mobile drawer: panel moves, page stays fixed ===== */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body.drawer-open{overflow:hidden!important;overscroll-behavior:none;touch-action:pan-y}
+  .portal-layout{position:relative;transform:none!important;filter:none!important}
+  .main-content,.topbar,.topbar-inner{transform:none!important;translate:none!important}
+  #sideDrawer.sidebar{
+    position:fixed!important;
+    z-index:1201!important;
+    top:0!important;left:0!important;bottom:0!important;right:auto!important;
+    width:min(86vw,340px)!important;
+    height:100vh!important;height:100dvh!important;
+    max-height:100vh!important;max-height:100dvh!important;
+    margin:0!important;
+    display:flex!important;flex-direction:column!important;
+    overflow-y:auto!important;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    box-shadow:14px 0 38px rgba(24,20,65,.22)!important;
+    transform:translate3d(-110%,0,0)!important;
+    transition:transform .32s cubic-bezier(.22,.75,.25,1)!important;
+    will-change:transform;
+    visibility:visible!important;
+  }
+  #sideDrawer.sidebar.open{transform:translate3d(0,0,0)!important}
+  #drawerShade.drawer-shade{
+    display:block!important;position:fixed!important;z-index:1200!important;
+    inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+    background:rgba(15,18,48,.48)!important;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .25s ease,visibility .25s ease!important;
+  }
+  #drawerShade.drawer-shade.show{opacity:1;visibility:visible;pointer-events:auto}
+  #sideDrawer .sidebar-heading{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#fff 0%,#fbfaff 100%)}
+}
+
 </style>
 
 <style id="jta-score-booster-styles">
@@ -1241,8 +1277,16 @@ if(refreshScoresButton)refreshScoresButton.addEventListener("click",async()=>{
 });
 
 
-function closeDrawer(){document.getElementById("sideDrawer").classList.remove("open");document.getElementById("drawerShade").classList.remove("show");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}
-function openDrawer(){document.getElementById("sideDrawer").classList.add("open");document.getElementById("drawerShade").classList.add("show");document.getElementById("menuToggle").setAttribute("aria-expanded","true")}
+function closeDrawer(){
+ const drawer=document.getElementById("sideDrawer"),shade=document.getElementById("drawerShade"),toggle=document.getElementById("menuToggle");
+ drawer.classList.remove("open");shade.classList.remove("show");document.body.classList.remove("drawer-open");
+ toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open menu");
+}
+function openDrawer(){
+ const drawer=document.getElementById("sideDrawer"),shade=document.getElementById("drawerShade"),toggle=document.getElementById("menuToggle");
+ drawer.classList.add("open");shade.classList.add("show");document.body.classList.add("drawer-open");
+ toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close menu");
+}
 async function loadTelegramIntegration(){
  const status=document.getElementById("telegramStatus"),actions=document.getElementById("telegramActions"),invites=document.getElementById("telegramInvites");
  if(!status||!actions||!invites)return;
@@ -1441,6 +1485,10 @@ document.getElementById("notificationMarkAll").addEventListener("click",markAllN
 document.querySelectorAll("[data-open-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.openView)));
 window.addEventListener("hashchange",()=>showView(getSavedPortalView(),false));
 document.getElementById("menuToggle").addEventListener("click",openDrawer);document.getElementById("menuClose").addEventListener("click",closeDrawer);document.getElementById("drawerShade").addEventListener("click",closeDrawer);
+document.querySelector("#sideDrawer .nav-list").addEventListener("click",event=>{
+  if(event.target.closest(".nav-item"))closeDrawer();
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDrawer();});
 function logout(){sessionStorage.removeItem("jta_student_token");localStorage.removeItem("jta_student_code");window.location.replace("login.html")}
 document.getElementById("logoutButton").addEventListener("click",logout);document.getElementById("headerLogout").addEventListener("click",logout);
 // If the browser restores this page from its back-forward cache after logout, re-check access.
