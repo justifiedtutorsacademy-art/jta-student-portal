@@ -576,6 +576,42 @@ footer strong{color:#FFE46B!important}
 #novel-corrections .novel-review-explanation{margin-top:12px;padding:12px 14px;border-left:4px solid #6c42c5;background:#f5f1ff;border-radius:10px;font-weight:500!important}
 
 #novel-reading{font-size:13px}#novel-reading h2{font-size:18px}#novel-reading h3{font-size:15px}#novel-reading p,#novel-reading li{font-size:13px;line-height:1.65}@media(max-width:600px){#novel-reading{font-size:12px}#novel-reading h2{font-size:16px}#novel-reading h3{font-size:14px}#novel-reading p,#novel-reading li{font-size:12px;line-height:1.6}.novel-chapter-card h3{font-size:13px}.novel-chapter-card p{font-size:10px}}
+
+/* ===== Independent mobile drawer: panel moves, page stays fixed ===== */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body.drawer-open{overflow:hidden!important;overscroll-behavior:none;touch-action:pan-y}
+  .portal-layout{position:relative;transform:none!important;filter:none!important}
+  .main-content,.topbar,.topbar-inner{transform:none!important;translate:none!important}
+  #sideDrawer.sidebar{
+    position:fixed!important;
+    z-index:1201!important;
+    top:0!important;left:0!important;bottom:0!important;right:auto!important;
+    width:min(86vw,340px)!important;
+    height:100vh!important;height:100dvh!important;
+    max-height:100vh!important;max-height:100dvh!important;
+    margin:0!important;
+    display:flex!important;flex-direction:column!important;
+    overflow-y:auto!important;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    box-shadow:14px 0 38px rgba(24,20,65,.22)!important;
+    transform:translate3d(-110%,0,0)!important;
+    transition:transform .32s cubic-bezier(.22,.75,.25,1)!important;
+    will-change:transform;
+    visibility:visible!important;
+  }
+  #sideDrawer.sidebar.open{transform:translate3d(0,0,0)!important}
+  #drawerShade.drawer-shade{
+    display:block!important;position:fixed!important;z-index:1200!important;
+    inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+    background:rgba(15,18,48,.48)!important;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .25s ease,visibility .25s ease!important;
+  }
+  #drawerShade.drawer-shade.show{opacity:1;visibility:visible;pointer-events:auto}
+  #sideDrawer .sidebar-heading{position:sticky;top:0;z-index:2;background:linear-gradient(180deg,#fff 0%,#fbfaff 100%)}
+}
+
 </style>
 
 <style id="jta-score-booster-styles">
@@ -655,10 +691,9 @@ footer strong{color:#FFE46B!important}
   <aside id="sideDrawer" class="sidebar" aria-label="Student portal navigation">
     <div class="sidebar-heading"><strong>JTA STUDENT MENU</strong><button id="menuClose" type="button" aria-label="Close menu">×</button></div>
     <nav class="nav-list">
-<button class="nav-item active" type="button" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-<button class="nav-item" type="button" data-view="novel"><span class="nav-icon">📖</span><span>2027 JAMB NOVEL – WOUNDS TO WINGS</span></button>
+<button class="nav-item" type="button" data-view="book-library"><span class="nav-icon">📚</span><span>Premium Book Library</span></button><button class="nav-item" type="button" data-view="novel"><span class="nav-icon">📖</span><span>2027 JAMB NOVEL – WOUNDS TO WINGS</span></button>
 <button class="nav-item" type="button" data-view="booster"><span class="nav-icon">🚀</span><span>JAMB Score Booster</span></button>
-<button class="nav-item" type="button" data-view="book-library"><span class="nav-icon">📚</span><span>Premium Book Library</span></button>
+      <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
       <button class="nav-item" data-view="study"><span class="nav-icon">♧</span>Study Materials</button>
       <button class="nav-item" data-view="videos"><span class="nav-icon">▶</span>Video Lessons</button>
       <button class="nav-item" data-view="test"><span class="nav-icon">▣</span>Test <span class="nav-arrow">⌄</span></button>
@@ -1242,8 +1277,16 @@ if(refreshScoresButton)refreshScoresButton.addEventListener("click",async()=>{
 });
 
 
-function closeDrawer(){document.getElementById("sideDrawer").classList.remove("open");document.getElementById("drawerShade").classList.remove("show");document.getElementById("menuToggle").setAttribute("aria-expanded","false")}
-function openDrawer(){document.getElementById("sideDrawer").classList.add("open");document.getElementById("drawerShade").classList.add("show");document.getElementById("menuToggle").setAttribute("aria-expanded","true")}
+function closeDrawer(){
+ const drawer=document.getElementById("sideDrawer"),shade=document.getElementById("drawerShade"),toggle=document.getElementById("menuToggle");
+ drawer.classList.remove("open");shade.classList.remove("show");document.body.classList.remove("drawer-open");
+ toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Open menu");
+}
+function openDrawer(){
+ const drawer=document.getElementById("sideDrawer"),shade=document.getElementById("drawerShade"),toggle=document.getElementById("menuToggle");
+ drawer.classList.add("open");shade.classList.add("show");document.body.classList.add("drawer-open");
+ toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Close menu");
+}
 async function loadTelegramIntegration(){
  const status=document.getElementById("telegramStatus"),actions=document.getElementById("telegramActions"),invites=document.getElementById("telegramInvites");
  if(!status||!actions||!invites)return;
@@ -1411,7 +1454,7 @@ function renderBoosterCorrections(data){
   shell.append(done);content.append(shell);
 }
 async function loadBoosterTopicsSilently(){try{const d=await apiRequest('/api/score-booster/student');boosterTopics=d.topics||[];}catch(_){}}
-const JTA_PORTAL_VIEWS=["home","novel","booster","book-library","study","videos","test","chat","news","connect","shop","dashboard","download"];
+const JTA_PORTAL_VIEWS=["home","study","videos","novel","booster","test","chat","news","connect","shop","dashboard","download"];
 function getSavedPortalView(){
   const requested=(window.location.hash||"").replace(/^#(?:view-)?/,"").trim().toLowerCase();
   return JTA_PORTAL_VIEWS.includes(requested)?requested:"home";
@@ -1442,6 +1485,10 @@ document.getElementById("notificationMarkAll").addEventListener("click",markAllN
 document.querySelectorAll("[data-open-view]").forEach(button=>button.addEventListener("click",()=>showView(button.dataset.openView)));
 window.addEventListener("hashchange",()=>showView(getSavedPortalView(),false));
 document.getElementById("menuToggle").addEventListener("click",openDrawer);document.getElementById("menuClose").addEventListener("click",closeDrawer);document.getElementById("drawerShade").addEventListener("click",closeDrawer);
+document.querySelector("#sideDrawer .nav-list").addEventListener("click",event=>{
+  if(event.target.closest(".nav-item"))closeDrawer();
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDrawer();});
 function logout(){sessionStorage.removeItem("jta_student_token");localStorage.removeItem("jta_student_code");window.location.replace("login.html")}
 document.getElementById("logoutButton").addEventListener("click",logout);document.getElementById("headerLogout").addEventListener("click",logout);
 // If the browser restores this page from its back-forward cache after logout, re-check access.
@@ -1525,7 +1572,7 @@ $('novelQuizForm').onsubmit=async e=>{e.preventDefault();await submitNovelQuiz()
 function renderResult(d){$('novelScoreLine').textContent='Your score: '+d.score+'/'+d.total+' · Your submitted attempt has been saved.';const host=$('novelCorrectionList');host.replaceChildren();(d.corrections||[]).forEach((q,i)=>{const box=document.createElement('article');box.className='novel-qbox';const p=document.createElement('p');p.textContent=(i+1)+'. '+q.question;box.append(p);(q.options||[]).forEach((option,j)=>{const row=document.createElement('div');row.className='novel-review-option'+(j===q.correctAnswer?' correct':(j===q.selectedAnswer?' wrong':''));const letter=document.createElement('span');letter.className='novel-option-letter';letter.textContent=String.fromCharCode(65+j);const text=document.createElement('span');text.className='novel-option-text';text.textContent=option;row.append(letter,text);if(j===q.correctAnswer){const mark=document.createElement('span');mark.className='novel-review-mark';mark.textContent='✓';row.append(mark);}else if(j===q.selectedAnswer){const mark=document.createElement('span');mark.className='novel-review-mark';mark.textContent='✕';row.append(mark);}box.append(row);});const x=document.createElement('p');x.className='novel-review-explanation';x.textContent='Explanation: '+q.explanation;box.append(x);host.append(box);});} $('novelSavedResult').onclick=()=>{$('novelScoreLine').textContent='Your saved score: '+current.score+'/'+current.total+'. Your submitted attempt is recorded.';$('novelCorrectionList').textContent='This earlier attempt is saved. You can still revisit the reading notes, but the one-attempt assessment cannot be retaken.';show('novel-corrections');};$('novelFinish').onclick=()=>{show('novel-library');load();};document.querySelectorAll('[data-view="novel"],[data-open-view="novel"]').forEach(b=>b.addEventListener('click',()=>{show('novel-library');load(true);}));document.addEventListener('jta:viewchange',event=>{if(event.detail&&event.detail.view==='novel'){show('novel-library');load(true);}});window.addEventListener('pageshow',()=>{if(!$('view-novel').classList.contains('hidden'))load(true);});if(!$('view-novel').classList.contains('hidden'))load(true);})();
 </script>
 <script>
-(()=>{'use strict';const API='https://jta-student-backend.justifiedtutorsacademy.workers.dev', $=id=>document.getElementById(id);let bookAssessment=null,bookAnswers=[];async function req(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+sessionStorage.getItem('jta_student_token'),...(opt.headers||{})},cache:'no-store'});if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||'Request failed');}return r;}async function load(){loadPlanner();const status=$('premiumLibraryStatus'),grid=$('premiumBooksGrid');grid.replaceChildren();try{const r=await req('/api/book-library/student/books'),d=await r.json();status.textContent='JTA REG NO: '+d.studentCode+' · Access is verified against your active subscription.';(d.books||[]).forEach(b=>{const c=document.createElement('article');c.className='library-card card';const body=document.createElement('div');body.className='library-card-body';const h=document.createElement('h3');h.textContent=b.title;const p=document.createElement('p');p.className='library-meta';p.textContent=b.department+' · '+(b.subject||'General')+' · '+b.assessment_count+' assessment(s)';const open=document.createElement('button');open.className='full-button';open.textContent='Read book';open.onclick=()=>openBook(b);body.append(h,p,open);c.append(body);grid.append(c);});if(!d.books?.length){status.textContent='Your Premium Book Library is connected, but there are currently no published books assigned to your department. Ask the JTA admin to upload the book, select your department, and publish it. Access is available only to students with an active Ultimate Pro Max or Diamond Pro Max plan.';const empty=document.createElement('div');empty.className='notice';empty.textContent='No books available yet. Published books assigned to your department will appear here automatically.';grid.append(empty);}}catch(e){status.textContent='The Premium Book Library could not load: '+e.message+'. If this continues, the book-library Worker update may not be deployed, your subscription may not qualify, or your student session may need refreshing. Please contact JTA support with this message.';const help=document.createElement('div');help.className='notice';help.textContent='For access, your plan must be active (Ultimate Pro Max or Diamond Pro Max). The admin must also upload and publish at least one book for your department.';grid.append(help);}}
+(()=>{'use strict';const API='https://jta-student-backend.justifiedtutorsacademy.workers.dev', $=id=>document.getElementById(id);let bookAssessment=null,bookAnswers=[];async function req(path,opt={}){const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+sessionStorage.getItem('jta_student_token'),...(opt.headers||{})},cache:'no-store'});if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(d.error||'Request failed');}return r;}async function load(){loadPlanner();const status=$('premiumLibraryStatus'),grid=$('premiumBooksGrid');grid.replaceChildren();try{const r=await req('/api/book-library/student/books'),d=await r.json();status.textContent='JTA REG NO: '+d.studentCode+' · Access is verified against your active subscription.';(d.books||[]).forEach(b=>{const c=document.createElement('article');c.className='library-card card';const body=document.createElement('div');body.className='library-card-body';const h=document.createElement('h3');h.textContent=b.title;const p=document.createElement('p');p.className='library-meta';p.textContent=b.department+' · '+(b.subject||'General')+' · '+b.assessment_count+' assessment(s)';const open=document.createElement('button');open.className='full-button';open.textContent='Read book';open.onclick=()=>openBook(b);body.append(h,p,open);c.append(body);grid.append(c);});if(!d.books?.length)status.textContent='No books have been published for your department yet.';}catch(e){status.textContent=e.message;}}
 async function openBook(b){$('premiumBookReader').hidden=false;$('premiumQuizCard').hidden=true;$('premiumBooksGrid').hidden=true;$('premiumReaderTitle').textContent=b.title;try{const fileResponse=await req('/api/book-library/student/book/'+b.id+'/read');const pdfBlob=await fileResponse.blob();if(window._jtaBookBlobUrl)URL.revokeObjectURL(window._jtaBookBlobUrl);window._jtaBookBlobUrl=URL.createObjectURL(pdfBlob);$('premiumReaderFrame').src=window._jtaBookBlobUrl;const r=await req('/api/book-library/student/book/'+b.id+'/assessments'),d=await r.json(),host=$('premiumAssessmentList');host.replaceChildren();const heading=document.createElement('h3');heading.textContent='Book assessments';host.append(heading);(d.assessments||[]).forEach(a=>{const btn=document.createElement('button');btn.className='full-button';btn.disabled=!!a.completed;btn.textContent=a.title+' · '+a.question_count+' questions'+(a.completed?' · Completed':'');btn.onclick=()=>startAssessment(a);host.append(btn);});if(!d.assessments?.length)host.append(document.createTextNode('No assessments published yet.'));}catch(err){$('premiumLibraryStatus').textContent=err.message;}}async function startAssessment(a){try{const r=await req('/api/book-library/student/assessment/'+a.id),d=await r.json();bookAssessment=d.assessment;bookAnswers=new Array(d.questions.length).fill(-1);$('premiumQuizTitle').textContent=bookAssessment.book_title+' · '+bookAssessment.title;$('premiumQuizQuestions').replaceChildren();d.questions.forEach((q,i)=>{const box=document.createElement('div');box.className='novel-qbox';const p=document.createElement('p');p.textContent=(i+1)+'. '+q.question;box.append(p);q.options.forEach((o,j)=>{const label=document.createElement('label');label.className='novel-option';const input=document.createElement('input');input.type='radio';input.name='bookq'+i;input.value=j;input.addEventListener('change',()=>bookAnswers[i]=j);label.append(input,document.createTextNode(String.fromCharCode(65+j)+'. '+o));box.append(label);});$('premiumQuizQuestions').append(box);});$('premiumQuizResult').textContent='Answer all questions. One submission is allowed.';$('premiumBookReader').hidden=true;$('premiumQuizCard').hidden=false;}catch(e){$('premiumQuizResult').textContent=e.message;}}$('premiumQuizForm').addEventListener('submit',async e=>{e.preventDefault();if(!bookAssessment||bookAnswers.some(x=>x<0)){$('premiumQuizResult').textContent='Please answer every question.';return;}try{const r=await req('/api/book-library/student/assessment/'+bookAssessment.id+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:bookAnswers})}),d=await r.json();$('premiumQuizResult').textContent='Score: '+d.score+'/'+d.total+'\n'+d.corrections.map((q,i)=>(i+1)+'. Correct answer: '+String.fromCharCode(65+q.correctAnswer)+'. '+q.explanation).join('\n');$('premiumQuizForm').querySelector('button[type=submit]').disabled=true;}catch(err){$('premiumQuizResult').textContent=err.message;}});async function loadPlanner(){const host=$('ultimatePlannerList');if(!host)return;try{const r=await req('/api/ultimate-planner/student/materials'),d=await r.json();host.replaceChildren();(d.materials||[]).forEach(m=>{const c=document.createElement('article');c.className='card library-card';c.style.overflow='hidden';if(m.has_cover){const img=document.createElement('img');img.alt=m.title+' cover';img.loading='lazy';img.style.cssText='width:100%;height:190px;object-fit:cover;border-radius:12px 12px 0 0;display:block';req('/api/ultimate-planner/student/material/'+m.id+'/cover').then(r=>r.blob()).then(blob=>{const u=URL.createObjectURL(blob);img.src=u;}).catch(()=>{img.hidden=true;});c.append(img);}const body=document.createElement('div');body.className='library-card-body';const h=document.createElement('h3');h.textContent=m.title;const p=document.createElement('p');p.textContent=m.department+' · '+m.subject+' · '+m.category;const b=document.createElement('button');b.className='full-button';b.textContent='Open material';b.onclick=async()=>{const f=await req('/api/ultimate-planner/student/material/'+m.id+'/read'),blob=await f.blob(),u=URL.createObjectURL(blob);window.open(u,'_blank','noopener');};body.append(h,p,b);c.append(body);host.append(c);});if(!d.materials?.length)host.textContent='No planner materials have been published for your department.';}catch(e){host.textContent=e.message;}}$('premiumReaderClose').onclick=()=>{$('premiumReaderFrame').src='about:blank';$('premiumBookReader').hidden=true;$('premiumBooksGrid').hidden=false;};document.querySelector('[data-view="book-library"]')?.addEventListener('click',load);document.addEventListener('jta:viewchange',e=>{if(e.detail?.view==='book-library')load();});window.addEventListener('pageshow',()=>{if(!$('view-book-library').classList.contains('hidden'))load();});
 })();
 </script>
